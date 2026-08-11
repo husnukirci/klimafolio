@@ -189,3 +189,9 @@ projects-portfolios-items` so the committed artifact reads like a schema
   constraint uncaught. Fixed with an explicit existence check in the service
   (`UnknownProjectError` → 400 with the offending ids) and a handler test;
   also caught that `target` was documented as omittable but is required.
+- 2026-08-11 — post-v1 — the first real Vercel build failed: the generated
+  `db/client.ts` threw for a missing `DATABASE_URL` at import time, and
+  `next build` imports every route module to collect config — a coupling no
+  local check caught because dev and CI always have the env set. Fixed by
+  lazy-initializing the pool (`getDb()`/`getPool()`), pinned with a test
+  that imports the client with the env stubbed empty.

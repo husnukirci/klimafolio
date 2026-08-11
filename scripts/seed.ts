@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { db, pool } from "../src/db/client";
+import { getDb, getPool } from "../src/db/client";
 import { projectToRow } from "../src/db/mappers";
 import { projects } from "../src/db/schema";
 import { seedFileSchema } from "../src/db/seedSchema";
@@ -19,7 +19,7 @@ async function main() {
   );
   const seed = seedFileSchema.parse(JSON.parse(readFileSync(seedPath, "utf8")));
 
-  await db.transaction(async (tx) => {
+  await getDb().transaction(async (tx) => {
     for (const project of seed.projects) {
       const row = projectToRow(project);
       await tx
@@ -37,4 +37,4 @@ main()
     console.error(error);
     process.exitCode = 1;
   })
-  .finally(() => pool.end());
+  .finally(() => getPool().end());
