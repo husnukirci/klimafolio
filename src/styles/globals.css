@@ -4,15 +4,19 @@
   --background: #ffffff;
   --foreground: #171717;
 
-  /* Quality band colors — placeholders, finalized in Phase 4. */
-  --q-strong: #059669; /* emerald-600 */
-  --q-moderate: #d97706; /* amber-600 */
-  --q-weak: #dc2626; /* red-600 */
+  /*
+   * Band and status colors are used as text over a 10% self-tint of the same
+   * token (badges, checks). Every value below keeps >= 4.5:1 (WCAG AA) against
+   * that tinted background in its scheme; amber needs the 800/400 pair because
+   * amber-700 lands at 4.38:1 on light.
+   */
+  --q-strong: #047857; /* emerald-700 */
+  --q-moderate: #92400e; /* amber-800 */
+  --q-weak: #b91c1c; /* red-700 */
 
-  /* Target check statuses — placeholders, finalized in Phase 4. */
-  --ok: #10b981; /* emerald-500 */
-  --warn: #f59e0b; /* amber-500 */
-  --fail: #ef4444; /* red-500 */
+  --ok: #047857; /* emerald-700 */
+  --warn: #92400e; /* amber-800 */
+  --fail: #b91c1c; /* red-700 */
 }
 
 @theme inline {
@@ -32,6 +36,14 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+    --q-strong: #34d399; /* emerald-400 */
+    --q-moderate: #fbbf24; /* amber-400 */
+    --q-weak: #f87171; /* red-400 */
+
+    --ok: #34d399; /* emerald-400 */
+    --warn: #fbbf24; /* amber-400 */
+    --fail: #f87171; /* red-400 */
   }
 }
 

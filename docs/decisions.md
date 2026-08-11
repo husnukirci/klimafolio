@@ -152,3 +152,29 @@ database is a Vercel env var (`DATABASE_URL`), never referenced by tests.
 Trade-off: two Postgres environments (Neon and container) could drift —
 mitigated by pinning Postgres 16 in both and keeping migrations as the only
 schema source.
+
+## ADR 10 — Client-state boundaries: TanStack Query / Zustand / URL
+
+**Context.** The builder mixes three kinds of client state with different
+lifetimes: server data (the project catalog), the local allocation draft
+(edited on every keystroke, recomputed synchronously through the domain
+module), and catalog filter/sort/page state (which should be shareable via
+links). One store for all three couples caching, undoable local edits, and
+navigation into a single lifecycle.
+
+**Decision.** Each kind of state has exactly one owner. TanStack Query owns
+server state (fetching, caching, retries — the builder's picker and every
+future mutation). Zustand owns the allocation draft
+(`src/state/draftStore.ts`): synchronous updates so aggregates and checks
+recompute per keystroke with no cache round-trip. The URL owns catalog
+filter/sort/pagination state. The draft never enters the query cache — no
+`setQueryData` anywhere; saving a draft (Phase 5) is a mutation that
+promotes it to server state, after which it is fetched back like any other
+server data.
+
+**Consequences.** Recomputation latency is bounded by pure TS math, not
+network or cache invalidation; the draft survives catalog refetches
+untouched; filter links stay shareable. Trade-off: project data is
+duplicated while drafting (query cache + `projectCache` in the draft), the
+price of keeping the draft self-contained; the duplication is bounded by
+draft size and disappears on save or reset.

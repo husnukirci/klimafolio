@@ -17,6 +17,16 @@ export function formatTonnes(tonnes: number): string {
   return `${integer.format(tonnes)} t`;
 }
 
+const percent = new Intl.NumberFormat("en", {
+  style: "percent",
+  maximumFractionDigits: 0,
+});
+
+/** Formats a 0–1 fraction as a whole percentage, e.g. 0.25 -> "25%". */
+export function formatPercent(fraction: number): string {
+  return percent.format(fraction);
+}
+
 export const METHOD_LABELS: Record<Method, string> = {
   biochar: "Biochar",
   dac: "Direct air capture",

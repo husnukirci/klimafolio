@@ -53,3 +53,12 @@ projects-portfolios-items` so the committed artifact reads like a schema
   edit — fixed by merging pending patches into one buffer flushed as a
   single URL write, verified by replaying the two-field interaction in the
   browser.
+- 2026-08-11 — P4 — the phase spec's QA line "set tonnage to exceed
+  availability (availability check fails, input clamps)" is internally
+  inconsistent with its own store contract: a `setTonnes` that clamps to
+  `1..availableTonnes` makes the availability-fail state unreachable from
+  typing. Resolved during implementation, not by silently picking one: the
+  input keeps raw keystrokes visible while focused, the store clamps every
+  commit (so the check stays green), and blur snaps the field to the
+  clamped value; the check's fail path still guards loaded portfolios and
+  is unit-tested in the domain. Deviation recorded in the PR.
