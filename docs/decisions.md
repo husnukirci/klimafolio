@@ -33,6 +33,55 @@ which suits a project whose reviewers should be able to audit every read.
 Trade-off: fewer batteries than Prisma (no generated CRUD client, less
 tooling), accepted because the query surface is small and explicit.
 
+## ADR 3 — Domain core as a pure, isomorphic TypeScript module
+
+**Context.** Scoring, aggregation, and target checks are needed in two
+places: on the server (seed validation, REST responses, Server Components)
+and in the browser (live recomputation as the user edits an allocation
+draft). Implementing them twice, or coupling them to a framework, invites
+drift and makes the math hard to test.
+
+**Decision.** All business logic lives in `src/domain/` as pure TypeScript
+with zero imports from React, Next, Drizzle, or zod. Inputs and outputs are
+plain data; the only error surface is `DomainError`. The module is built
+strictly test-first.
+
+**Consequences.** The same functions run identically on server and client,
+so live UI aggregates can never disagree with persisted ones. Tests run in
+milliseconds with no mocks. Trade-off: the domain cannot enforce its own
+input validity (that is zod's job at the boundaries, Phase 2) — accepted,
+and documented in the function contracts.
+
+## ADR 4 — Quality scores computed, never stored
+
+**Context.** Overall quality is derived from five sub-scores by a fixed
+rubric. Storing the derived number in the database would create two sources
+of truth and a migration every time the rubric changes.
+
+**Decision.** Only sub-scores are stored. Overall quality, bands, and
+drivers are computed on demand through `src/domain/scoring.ts`, the single
+rubric implementation (`WEIGHTS` lives in exactly one place).
+
+**Consequences.** No drift between catalog, detail, and builder views; a
+rubric change is one code change plus its tests. Trade-off: quality cannot
+be filtered or sorted in SQL without recomputation — acceptable at ~80
+seeded projects, revisit if the catalog ever needs DB-side ranking.
+
+## ADR 5 — Deterministic explainability; no LLM in the scoring path
+
+**Context.** Each project shows plain-language "drivers" explaining its
+strongest and weakest dimensions. Generating these with an LLM would make
+explanations non-reproducible, unauditable, and a runtime dependency.
+
+**Decision.** Drivers are derived from a fixed threshold table: normalized
+score ≥ 80 yields a strength, ≤ 50 a risk, with exact texts keyed by
+dimension and kind, sorted strengths-first. Tests assert the exact strings.
+
+**Consequences.** Identical inputs always produce identical explanations,
+which is a product property (auditability), not a limitation. Texts are
+versioned in git like code. Trade-off: less fluent prose than generated
+text — deliberate for a tool whose claims must be defensible.
+
 ## ADR 9 — Vercel + Neon + GitHub Actions; docker-compose Postgres for local/CI
 
 **Context.** The project should be live from Phase 0 so every later phase
