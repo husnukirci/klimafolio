@@ -66,23 +66,35 @@ export function BuilderShell() {
         </div>
       );
     }
+    if (isError) {
+      return (
+        <div className="flex flex-col items-center gap-3 rounded-sm border border-foreground/15 px-6 py-16 text-center">
+          <h2 className="text-lg font-semibold">
+            Could not load this portfolio
+          </h2>
+          <p className="max-w-prose text-sm text-foreground/60">
+            Something went wrong while fetching it — reload the page to try
+            again.
+          </p>
+          <Link
+            href="/build"
+            className="rounded-xs text-sm underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none"
+          >
+            Start a new portfolio
+          </Link>
+        </div>
+      );
+    }
     return (
-      <p
-        aria-live="polite"
-        className={`rounded-sm border border-foreground/15 py-16 text-center text-sm ${
-          isError ? "text-fail" : "text-foreground/60"
-        }`}
-      >
-        {isError
-          ? "Could not load this portfolio. Retrying…"
-          : "Loading portfolio…"}
+      <p className="rounded-sm border border-foreground/15 py-16 text-center text-sm text-foreground/60">
+        Loading portfolio…
       </p>
     );
   }
 
   return (
     <div className="flex flex-col gap-5">
-      <SaveBar slug={slug} />
+      <SaveBar />
       <Builder />
     </div>
   );

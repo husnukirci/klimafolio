@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import type { PortfolioData } from "../../domain";
 import { useDraftStore } from "../../state/draftStore";
@@ -30,27 +30,35 @@ async function savePortfolio({ slug, data }: SaveRequest): Promise<string> {
  * Name input + save button + share affordance. POST creates and navigates to
  * `/build?slug=<new>`; PUT updates in place (the slug never changes).
  */
-export function SaveBar({ slug }: { slug: string | null }) {
+export function SaveBar() {
   const router = useRouter();
+  const urlSlug = useSearchParams().get("slug");
   const queryClient = useQueryClient();
   const name = useDraftStore((state) => state.name);
   const setName = useDraftStore((state) => state.setName);
   const target = useDraftStore((state) => state.target);
   const allocations = useDraftStore((state) => state.allocations);
+  const sourceSlug = useDraftStore((state) => state.sourceSlug);
   const markSaved = useDraftStore((state) => state.markSaved);
   const allocationCount = Object.keys(allocations).length;
 
+  // The URL wins when present; store provenance covers the case where the
+  // user detoured through the catalog and came back to a bare /build —
+  // the draft is still the saved portfolio, so saving must stay an update,
+  // not a silent fork.
+  const slug = urlSlug ?? sourceSlug;
+
   const mutation = useMutation({
     mutationFn: savePortfolio,
-    onSuccess: (savedSlug, request) => {
+    onSuccess: (savedSlug) => {
       // Drop any cached copy so a later load fetches the saved version.
       void queryClient.invalidateQueries({
         queryKey: ["portfolio", savedSlug],
       });
-      if (request.slug === null) {
-        markSaved(savedSlug);
-        router.push(`/build?slug=${savedSlug}`);
-      }
+      // markSaved before the navigation so the shell never re-hydrates
+      // over the draft that was just saved.
+      markSaved(savedSlug);
+      if (urlSlug !== savedSlug) router.push(`/build?slug=${savedSlug}`);
     },
   });
 
@@ -73,6 +81,7 @@ export function SaveBar({ slug }: { slug: string | null }) {
           placeholder="e.g. 2026 offsets shortlist"
           className="h-8 rounded-sm border border-foreground/25 bg-background px-2 text-sm focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none"
           onChange={(e) => setName(e.currentTarget.value)}
+          onBlur={(e) => setName(e.currentTarget.value.trim())}
         />
       </label>
 

@@ -62,6 +62,14 @@ const emptyTarget = {
   qualityFloor: null,
 };
 
+const savedPortfolio = {
+  slug: "abc123xyz",
+  name: "Saved mix",
+  target: { ...emptyTarget, budgetCents: 9_000_00 },
+  allocations: [{ projectId: "prj-t01", tonnes: 25 }],
+  projects: [fixture],
+};
+
 // no `globals: true` in vitest.config, so RTL's auto-cleanup never registers
 afterEach(cleanup);
 
@@ -134,13 +142,7 @@ test("/build?slug=x hydrates the draft from the saved portfolio", async () => {
   nav.searchParams = new URLSearchParams("slug=abc123xyz");
   routeFetch((url) => {
     if (url === "/api/portfolios/abc123xyz")
-      return Response.json({
-        slug: "abc123xyz",
-        name: "Saved mix",
-        target: { ...emptyTarget, budgetCents: 9_000_00 },
-        allocations: [{ projectId: "prj-t01", tonnes: 25 }],
-        projects: [fixture],
-      });
+      return Response.json(savedPortfolio);
     throw new Error(`unexpected portfolio fetch: ${url}`);
   });
 
@@ -155,6 +157,51 @@ test("/build?slug=x hydrates the draft from the saved portfolio", async () => {
   );
   // loaded slug means the primary action is an update, not a create
   expect(screen.getByRole("button", { name: "Update" })).toBeDefined();
+});
+
+test("updating a loaded portfolio PUTs in place and keeps the URL", async () => {
+  nav.searchParams = new URLSearchParams("slug=abc123xyz");
+  routeFetch((url, init) => {
+    if (url === "/api/portfolios/abc123xyz" && init?.method === "PUT")
+      return Response.json({ slug: "abc123xyz" });
+    if (url === "/api/portfolios/abc123xyz")
+      return Response.json(savedPortfolio);
+    throw new Error(`unexpected portfolio fetch: ${url}`);
+  });
+
+  renderPage();
+  fireEvent.click(await screen.findByRole("button", { name: "Update" }));
+  await screen.findByText(/Saved/);
+
+  const putCall = fetchMock.mock.calls.find(
+    ([, init]) => init?.method === "PUT",
+  );
+  expect(String(putCall?.[0])).toBe("/api/portfolios/abc123xyz");
+  // the slug never changes on update, so no navigation happens
+  expect(nav.push).not.toHaveBeenCalled();
+});
+
+test("a loaded draft still updates after a detour drops the slug from the URL", async () => {
+  // no ?slug in the URL, but the draft's provenance lives in the store —
+  // saving must PUT to the source, not fork a new portfolio via POST
+  useDraftStore.getState().loadFrom(savedPortfolio);
+  routeFetch((url, init) => {
+    if (url === "/api/portfolios/abc123xyz" && init?.method === "PUT")
+      return Response.json({ slug: "abc123xyz" });
+    throw new Error(
+      `unexpected portfolio fetch: ${init?.method ?? "GET"} ${url}`,
+    );
+  });
+
+  renderPage();
+  fireEvent.click(screen.getByRole("button", { name: "Update" }));
+  await screen.findByText(/Saved/);
+
+  expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(
+    false,
+  );
+  // the URL regains the slug so the address is shareable again
+  expect(nav.push).toHaveBeenCalledWith("/build?slug=abc123xyz");
 });
 
 test("an unknown slug shows the inline not-found state", async () => {
