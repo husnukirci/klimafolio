@@ -1,9 +1,11 @@
 // @vitest-environment node
 // Pragmatic tests against the local Postgres (docker-compose / CI service
 // container), assuming `npm run db:setup` has seeded the catalog.
+import { inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 
-import { pool } from "../db/client";
+import { db, pool } from "../db/client";
+import { portfolios } from "../db/schema";
 import { overallQuality } from "../domain";
 import type { PortfolioData } from "../domain";
 import {
@@ -18,8 +20,8 @@ import {
 const createdSlugs: string[] = [];
 
 afterAll(async () => {
-  for (const slug of createdSlugs) {
-    await pool.query("DELETE FROM portfolios WHERE slug = $1", [slug]);
+  if (createdSlugs.length > 0) {
+    await db.delete(portfolios).where(inArray(portfolios.slug, createdSlugs));
   }
   await pool.end();
 });
