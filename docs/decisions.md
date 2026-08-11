@@ -1,9 +1,13 @@
 # Architecture decision records
 
-Short-form Nygard ADRs. Numbering follows PLAN.md §6; records are appended
-in the phase that makes the decision load-bearing.
+Short-form Nygard ADRs (Status / Context / Decision / Consequences).
+Numbering follows PLAN.md §6; records are appended in the phase that makes
+the decision load-bearing. All ten are Accepted; none have been superseded
+during the build.
 
 ## ADR 1 — Next.js App Router monolith over a separate API service
+
+**Status.** Accepted (Phase 0).
 
 **Context.** The app has two consumers of the same reads: Server Components
 rendering the catalog, and a public REST API. A separate backend service
@@ -20,6 +24,8 @@ acceptable for a portfolio-scale project, and documented rather than solved.
 
 ## ADR 2 — Drizzle over Prisma
 
+**Status.** Accepted (Phase 0).
+
 **Context.** We need a typed Postgres client with committed, reviewable
 migrations. Candidates: Prisma (schema DSL, generated client, larger
 runtime) and Drizzle (schema as TypeScript, SQL-transparent queries, thin
@@ -34,6 +40,8 @@ Trade-off: fewer batteries than Prisma (no generated CRUD client, less
 tooling), accepted because the query surface is small and explicit.
 
 ## ADR 3 — Domain core as a pure, isomorphic TypeScript module
+
+**Status.** Accepted (Phase 1).
 
 **Context.** Scoring, aggregation, and target checks are needed in two
 places: on the server (seed validation, REST responses, Server Components)
@@ -54,6 +62,8 @@ and documented in the function contracts.
 
 ## ADR 4 — Quality scores computed, never stored
 
+**Status.** Accepted (Phase 1).
+
 **Context.** Overall quality is derived from five sub-scores by a fixed
 rubric. Storing the derived number in the database would create two sources
 of truth and a migration every time the rubric changes.
@@ -69,6 +79,8 @@ seeded projects, revisit if the catalog ever needs DB-side ranking.
 
 ## ADR 5 — Deterministic explainability; no LLM in the scoring path
 
+**Status.** Accepted (Phase 1).
+
 **Context.** Each project shows plain-language "drivers" explaining its
 strongest and weakest dimensions. Generating these with an LLM would make
 explanations non-reproducible, unauditable, and a runtime dependency.
@@ -83,6 +95,8 @@ versioned in git like code. Trade-off: less fluent prose than generated
 text — deliberate for a tool whose claims must be defensible.
 
 ## ADR 6 — REST as the public contract; RSC reads via the same internal service
+
+**Status.** Accepted (Phase 2).
 
 **Context.** The catalog and portfolios are consumed two ways: by Server
 Components rendering pages, and by clients of the documented REST API. If
@@ -104,6 +118,8 @@ changes — accepted, and guarded by handler tests and `docs/api.md`.
 
 ## ADR 7 — Postgres-only search and TS-side quality ranking in Tier 1
 
+**Status.** Accepted (Phase 2).
+
 **Context.** The catalog is ~80 seeded rows. Free-text search could use a
 search engine, and quality filtering/sorting could be pushed into SQL by
 storing computed scores (rejected in ADR 4) or duplicating the rubric in
@@ -122,6 +138,8 @@ deliberately not built now.
 
 ## ADR 8 — Slug-as-capability sharing; no auth in Tier 1
 
+**Status.** Accepted (Phase 2).
+
 **Context.** Visitors save and share portfolios, but Tier 1 has no accounts.
 Sharing needs an identifier that is easy to pass around yet not enumerable.
 
@@ -136,6 +154,8 @@ edit via PUT until auth lands (Tier 3), and leaked links cannot be revoked —
 acceptable for synthetic portfolio data, and stated in the docs.
 
 ## ADR 9 — Vercel + Neon + GitHub Actions; docker-compose Postgres for local/CI
+
+**Status.** Accepted (Phase 0).
 
 **Context.** The project should be live from Phase 0 so every later phase
 ships to a URL, but tests and local dev must never depend on a cloud
@@ -154,6 +174,8 @@ mitigated by pinning Postgres 16 in both and keeping migrations as the only
 schema source.
 
 ## ADR 10 — Client-state boundaries: TanStack Query / Zustand / URL
+
+**Status.** Accepted (Phase 4).
 
 **Context.** The builder mixes three kinds of client state with different
 lifetimes: server data (the project catalog), the local allocation draft

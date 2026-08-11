@@ -1,4 +1,4 @@
-import { and, eq, gte, ilike, lte, or, type SQL } from "drizzle-orm";
+import { and, eq, gte, ilike, inArray, lte, or, type SQL } from "drizzle-orm";
 
 import { db } from "../db/client";
 import { rowToProject } from "../db/mappers";
@@ -132,6 +132,28 @@ export async function getProject(
   return { ...withScore(project), drivers: drivers(project.sub) };
 }
 
+export class UnknownProjectError extends Error {
+  constructor(ids: string[]) {
+    super(`unknown projectId: ${ids.join(", ")}`);
+    this.name = "UnknownProjectError";
+  }
+}
+
+// Checked explicitly (not left to the FK constraint) so the API can answer
+// 400 with the offending ids instead of a bare 500.
+async function assertProjectsExist(
+  allocations: PortfolioData["allocations"],
+): Promise<void> {
+  const ids = allocations.map((a) => a.projectId);
+  const rows = await db
+    .select({ id: projects.id })
+    .from(projects)
+    .where(inArray(projects.id, ids));
+  const known = new Set(rows.map((r) => r.id));
+  const missing = ids.filter((id) => !known.has(id));
+  if (missing.length > 0) throw new UnknownProjectError(missing);
+}
+
 function newSlug(): string {
   const hex = crypto.randomUUID().replaceAll("-", "");
   return BigInt(`0x${hex}`).toString(36).slice(0, 12);
@@ -140,6 +162,7 @@ function newSlug(): string {
 export async function createPortfolio(
   data: PortfolioData,
 ): Promise<{ slug: string }> {
+  await assertProjectsExist(data.allocations);
   const slug = newSlug();
   await db.transaction(async (tx) => {
     const inserted = await tx
@@ -199,6 +222,7 @@ export async function updatePortfolio(
   slug: string,
   data: PortfolioData,
 ): Promise<boolean> {
+  await assertProjectsExist(data.allocations);
   return db.transaction(async (tx) => {
     const updated = await tx
       .update(portfolios)

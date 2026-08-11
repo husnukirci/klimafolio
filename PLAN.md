@@ -50,28 +50,29 @@ project or pathway dominates.
 
 ### Tier 1 — v1 release
 
-- [ ] Scaffold: Next.js (App Router) + TS strict + Tailwind v4 + Drizzle
-- [ ] Tooling: ESLint (flat) + Prettier + vitest + happy-dom + lint-staged/husky + commitlint
-- [ ] CI: GH Actions — lint, typecheck, test, build on every push/PR
+- [x] Scaffold: Next.js (App Router) + TS strict + Tailwind v4 + Drizzle
+- [x] Tooling: ESLint (flat) + Prettier + vitest + happy-dom + lint-staged/husky + commitlint
+- [x] CI: GH Actions — lint, typecheck, test, build on every push/PR
 - [ ] Vercel deploy live from the first phase; Neon Postgres for hosted env;
-      docker-compose Postgres for local dev and CI
-- [ ] Domain core (pure TS, strict TDD, zero framework imports):
-  - [ ] types: `Project`, `SubScores`, `Allocation`, `TargetProfile`, `Portfolio`
-  - [ ] scoring: fixed-weight overall quality, quality bands, deterministic drivers
-  - [ ] aggregates: totals, blended price, weighted quality, distributions
-  - [ ] checks: target evaluation + concentration warnings, all with messages
-- [ ] DB: Drizzle schema + migrations (`projects`, `portfolios`,
+      docker-compose Postgres for local dev and CI _(pending: Vercel import
+      needs account access — the one open Tier 1 item; see PR #7)_
+- [x] Domain core (pure TS, strict TDD, zero framework imports):
+  - [x] types: `Project`, `SubScores`, `Allocation`, `TargetProfile`, `Portfolio`
+  - [x] scoring: fixed-weight overall quality, quality bands, deterministic drivers
+  - [x] aggregates: totals, blended price, weighted quality, distributions
+  - [x] checks: target evaluation + concentration warnings, all with messages
+- [x] DB: Drizzle schema + migrations (`projects`, `portfolios`,
       `portfolio_items`); deterministic synthetic seed (~80 projects,
       fictional registries, disclaimer)
-- [ ] Service layer `src/server/queries.ts`; REST route handlers with zod
+- [x] Service layer `src/server/queries.ts`; REST route handlers with zod
       validation (`GET /api/projects`, `GET /api/projects/:id`,
       `POST /api/portfolios`, `GET/PUT /api/portfolios/:slug`)
-- [ ] Catalog UI: RSC list with URL-mapped filters/sort/pagination; project
+- [x] Catalog UI: RSC list with URL-mapped filters/sort/pagination; project
       detail page with sub-score bars and drivers
-- [ ] Builder UI: client island — Zustand draft, live aggregates via the
+- [x] Builder UI: client island — Zustand draft, live aggregates via the
       domain module, target checks panel, TanStack Query save/load
-- [ ] Sharing: unguessable slug, read-only `/p/[slug]`, duplicate-to-edit
-- [ ] Docs: README (arch diagram, quick start), `docs/decisions.md` (ADRs),
+- [x] Sharing: unguessable slug, read-only `/p/[slug]`, duplicate-to-edit
+- [x] Docs: README (arch diagram, quick start), `docs/decisions.md` (ADRs),
       `docs/api.md`, `CLAUDE.md`, `docs/ai-workflow.md`
 
 ### Tier 2 — follow-ups

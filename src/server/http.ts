@@ -8,6 +8,10 @@ export function badRequest(error: ZodError): NextResponse {
   );
 }
 
+export function badRequestMessage(message: string): NextResponse {
+  return NextResponse.json({ error: message }, { status: 400 });
+}
+
 export function notFound(): NextResponse {
   return NextResponse.json({ error: "not found" }, { status: 404 });
 }

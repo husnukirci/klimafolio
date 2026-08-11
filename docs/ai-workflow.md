@@ -1,4 +1,106 @@
-# AI workflow — friction log
+# AI workflow
+
+This repo was pair-built with an AI coding agent (Claude Code) under the
+working agreement in [CLAUDE.md](../CLAUDE.md): one phase per session, strict
+TDD in the domain core, small conventional commits, and an obligation to log
+friction as it happened. The [raw log](#raw-friction-log) at the bottom was
+appended incident by incident during the build; this narrative was written
+once, at release, from that log — it contains nothing the log doesn't back.
+
+## What the process was
+
+Each phase ran as a fresh session that read only CLAUDE.md, PLAN.md, and its
+own spec in PHASES.md, then implemented, self-reviewed against the phase
+checklist, and opened a PR. The interesting part is not that the agent wrote
+most of the code — it did — but which safety nets actually fired, and how
+often.
+
+## Where the AI was wrong, per phase
+
+**P0 (scaffold).** Two near-misses before the first commit: the generated
+`.gitignore` contained `.env*`, which would have silently ignored the
+committed `.env.example` (caught by running `git check-ignore` on purpose),
+and a typecheck failure from a Next-generated global type was deliberately
+pushed to confirm CI would catch it on a fresh checkout — it did, on run #1.
+
+**P1 (domain, strict TDD).** The red-green-refactor loop left little room
+for wrong behavior, and none got through. What did appear was low-grade test
+smell: a redundant ternary (`dimension === "deliveryRisk" ? 50 : 50`) found
+by re-reading the diff after commit, not by any tool.
+
+**P2 (schema, seed, API).** The generated seed re-rolled a random registry
+inside a description template, so a project's prose could contradict its own
+`registry` column — the kind of bug no type system flags, caught only by
+re-reading generated output before running it. Tooling side effects also
+showed up here: `drizzle-kit` naming a migration `0000_outstanding_nomad`
+(regenerated with an explicit name), and `next dev` silently appending a
+generated block to CLAUDE.md during a curl check (reverted; `agentRules:
+false`).
+
+**P3 (catalog).** The two worst UI bugs of the build. The detail page
+returned HTTP 200 for unknown ids because a root `loading.tsx` flushed the
+status line before `notFound()` ran — curl QA caught it, and the first
+suggested fix was also wrong (Next 16 streams metadata), so the real fix was
+scoping the Suspense boundary into a route group. A self-review subagent
+caught that five debounced filter inputs shared one timer, so a second edit
+within 300 ms visibly wiped the first field's pending change.
+
+**P4 (builder).** The friction ran the other way: the phase spec itself was
+internally inconsistent (an availability check that "fails when typing" is
+unreachable once the store clamps every commit). It was resolved explicitly
+— raw keystrokes visible while focused, clamp on commit, fail path kept for
+loaded portfolios — and recorded as a deviation instead of silently picking
+one reading.
+
+**P5 (persistence).** Generated tests assumed vitest defaults this repo
+doesn't use (`globals: true`, so testing-library never auto-cleaned up), and
+passed singly while failing as a suite. The React hooks lint rules rejected
+two hydration designs in a row, which forced the better one — draft
+provenance (`sourceSlug`) moved into the store. A self-review subagent then
+caught the build's most serious bug: a catalog detour before saving turned
+an update into a silent fork of a new portfolio.
+
+**P6 (docs).** Verifying `docs/api.md` by exercising every documented
+parameter with curl caught an undocumented 500 (unknown `projectId` hitting
+the FK constraint uncaught) and one doc drift (`target` documented as
+omittable, actually required).
+
+## What caught what
+
+Roughly in descending order of value:
+
+1. **Out-of-band verification** — curl against the running server and
+   browser replays caught the 200-instead-of-404, the debounce race
+   (verified), and the P6 FK 500. Nothing inside the type system would have.
+2. **Self-review subagents** — caught the two highest-severity bugs of the
+   build (the save fork, the debounce race). Both were state-over-time bugs
+   invisible to any single-file read.
+3. **Re-reading generated output** — the seed prose contradiction, the
+   `.gitignore` near-miss, the redundant ternary. Cheap and repeatedly
+   worth it.
+4. **Lint and tests as design pressure** — the hooks rules didn't just block
+   bad code, they forced a better state design; the strict-TDD domain core
+   shipped zero logic bugs that any later phase uncovered.
+
+## Closing reflection
+
+The honest summary: the agent's failure mode was almost never syntax or
+API misuse — it was plausible code resting on an assumption that wasn't
+true _here_ (vitest globals, a Suspense boundary's interaction with
+`notFound()`, a template's variable reuse). None of those announce
+themselves. The mitigations that mattered were boring and procedural:
+verify claims against the running system, re-read everything before and
+after commit, and keep tests strict enough to fail when behavior drifts.
+
+Prompt wording mattered less than expected — almost nothing in the log is
+"reworded the prompt until it worked." The leverage was upstream, in
+writing phase specs precise enough to implement against; the one time a
+spec contradicted itself (P4), that surfaced as implementation friction,
+not as a bad prompt. And the process obligations (log-as-you-go, ADRs in
+the same commit, deviations in the PR) cost a few minutes per phase and are
+the only reason this document could be written without reconstruction.
+
+## Raw friction log
 
 One line per incident, appended as it happens (never reconstructed).
 Format: `date — phase — what happened — what fixed it`.
@@ -82,3 +184,8 @@ projects-portfolios-items` so the committed artifact reads like a schema
   A. Fixed by backing the URL with the store's `sourceSlug` (which the
   hydration redesign had conveniently just introduced) and pinned with two
   new tests; re-verified the flow in the browser.
+- 2026-08-11 — P6 — the api.md curl audit (every documented param exercised)
+  caught an undocumented 500: POST/PUT with an unknown `projectId` hit the FK
+  constraint uncaught. Fixed with an explicit existence check in the service
+  (`UnknownProjectError` → 400 with the offending ids) and a handler test;
+  also caught that `target` was documented as omittable but is required.
