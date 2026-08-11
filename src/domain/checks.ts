@@ -23,11 +23,13 @@ const pct = (fraction: number): number => Math.round(fraction * 100);
 function budgetCheck(totalCostCents: number, budgetCents: number): Check {
   const used = totalCostCents / budgetCents;
   if (used > 1) {
+    // ceil so a genuine overrun never reads as "by 0%"
+    const overshoot = Math.ceil((used - 1) * 100);
     return {
       id: "budget",
       label: "Budget",
       status: "fail",
-      message: `Total cost exceeds the budget by ${pct(used - 1)}%.`,
+      message: `Total cost exceeds the budget by ${overshoot}%.`,
     };
   }
   return {

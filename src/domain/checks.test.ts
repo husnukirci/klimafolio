@@ -88,6 +88,19 @@ describe("evaluatePortfolio", () => {
       });
     });
 
+    it("never reports a 0% overshoot on tiny overruns", () => {
+      // 450_000 over 449_000 is +0.22%; must surface as at least 1%
+      const target = { ...NO_TARGET, budgetCents: 449_000 };
+      expect(
+        findCheck(evaluatePortfolio(projects, allocations, target), "budget"),
+      ).toEqual({
+        id: "budget",
+        label: "Budget",
+        status: "fail",
+        message: "Total cost exceeds the budget by 1%.",
+      });
+    });
+
     it("is omitted when the target has no budget", () => {
       const checks = evaluatePortfolio(projects, allocations, NO_TARGET);
       expect(findCheck(checks, "budget")).toBeUndefined();
