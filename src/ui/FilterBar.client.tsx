@@ -40,31 +40,42 @@ export function FilterBar({ registries }: { registries: string[] }) {
   const filters = parseFilterParams(new URLSearchParams(searchParams));
   const formRef = useRef<HTMLFormElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Debounced edits from different fields merge here and flush as ONE URL
+  // write. With a timer per call instead, a second field edited within the
+  // debounce window would cancel the first field's pending patch (or two
+  // flushes would race router.replace's async commit) and silently drop it.
+  const pendingRef = useRef<Partial<ProjectFilters>>({});
 
   // sort and page are navigation state, not filters — exclude them here
   const hasActiveFilters =
     encodeFilterParams({ ...filters, page: 1, sort: DEFAULT_SORT }).size > 0;
 
   function apply(patch: Partial<ProjectFilters>) {
-    // Parse the live URL rather than the render-time closure so a pending
-    // debounced patch composes with filters changed in the meantime.
+    // Immediate writes flush any pending debounced edits with them, and parse
+    // the live URL rather than the render-time closure, so nothing composed
+    // in the meantime is lost.
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    const merged = { ...pendingRef.current, ...patch };
+    pendingRef.current = {};
     const current = parseFilterParams(
       new URLSearchParams(window.location.search),
     );
-    const query = encodeFilterParams({ ...current, ...patch, page: 1 });
+    const query = encodeFilterParams({ ...current, ...merged, page: 1 });
     router.replace(query.size > 0 ? `/?${query}` : "/");
   }
 
   function applyDebounced(patch: Partial<ProjectFilters>) {
+    pendingRef.current = { ...pendingRef.current, ...patch };
     if (debounceRef.current) clearTimeout(debounceRef.current);
-    debounceRef.current = setTimeout(() => apply(patch), 300);
+    debounceRef.current = setTimeout(() => apply({}), 300);
   }
 
-  useEffect(() => {
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
-  }, []);
+  function cancelPending() {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    pendingRef.current = {};
+  }
+
+  useEffect(() => cancelPending, []);
 
   useEffect(() => {
     const form = formRef.current;
@@ -289,6 +300,7 @@ export function FilterBar({ registries }: { registries: string[] }) {
 
       {hasActiveFilters && (
         <Link
+          onClick={cancelPending}
           href={filters.sort !== DEFAULT_SORT ? `/?sort=${filters.sort}` : "/"}
           className="rounded-xs pb-1.5 text-sm underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none"
         >

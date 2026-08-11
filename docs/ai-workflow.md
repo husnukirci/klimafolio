@@ -47,3 +47,9 @@ projects-portfolios-items` so the committed artifact reads like a schema
   first fix attempt (throw notFound in generateMetadata) also failed because
   Next 16 streams metadata — scoping loading.tsx into a `(catalog)` route
   group was the actual fix.
+- 2026-08-11 — P3 — self-review subagent caught a race in the generated
+  FilterBar: five debounced inputs shared one timer, so editing a second
+  field within 300ms cancelled (and visibly wiped) the first field's pending
+  edit — fixed by merging pending patches into one buffer flushed as a
+  single URL write, verified by replaying the two-field interaction in the
+  browser.
