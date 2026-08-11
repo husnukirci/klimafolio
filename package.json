@@ -12,7 +12,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "prepare": "husky",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:setup": "npm run db:migrate && npm run db:seed",
+    "seed:generate": "tsx scripts/generate-seed.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,mjs}": [
