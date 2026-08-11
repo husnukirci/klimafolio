@@ -1,0 +1,1525 @@
+{
+  "_disclaimer": "Synthetic illustrative data. Every project, registry, site name, price, and score in this file is generated; any resemblance to real projects, companies, or registries is coincidental.",
+  "projects": [
+    {
+      "id": "prj-001",
+      "name": "Harpoton Biochar Initiative",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Finland",
+      "vintage": 2026,
+      "priceCentsPerTonne": 15053,
+      "availableTonnes": 6830,
+      "sub": {
+        "additionality": 67,
+        "durability": 77,
+        "mrv": 71,
+        "coBenefits": 72,
+        "deliveryRisk": 43
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Finland with a 2026 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-002",
+      "name": "Selsawick Biochar Initiative",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Sweden",
+      "vintage": 2025,
+      "priceCentsPerTonne": 15040,
+      "availableTonnes": 4780,
+      "sub": {
+        "additionality": 76,
+        "durability": 76,
+        "mrv": 77,
+        "coBenefits": 62,
+        "deliveryRisk": 33
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Sweden with a 2025 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-003",
+      "name": "Dunlibyn Biochar Initiative",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Germany",
+      "vintage": 2026,
+      "priceCentsPerTonne": 16857,
+      "availableTonnes": 8550,
+      "sub": {
+        "additionality": 78,
+        "durability": 72,
+        "mrv": 76,
+        "coBenefits": 64,
+        "deliveryRisk": 25
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Germany with a 2026 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-004",
+      "name": "Hardamor Biochar Initiative",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Finland",
+      "vintage": 2025,
+      "priceCentsPerTonne": 16265,
+      "availableTonnes": 4020,
+      "sub": {
+        "additionality": 61,
+        "durability": 85,
+        "mrv": 69,
+        "coBenefits": 67,
+        "deliveryRisk": 26
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Finland with a 2025 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-005",
+      "name": "Kelbolin Biochar Initiative",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Austria",
+      "vintage": 2025,
+      "priceCentsPerTonne": 9844,
+      "availableTonnes": 7110,
+      "sub": {
+        "additionality": 66,
+        "durability": 88,
+        "mrv": 63,
+        "coBenefits": 50,
+        "deliveryRisk": 44
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Austria with a 2025 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-006",
+      "name": "Tirtelin Biochar Works",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Sweden",
+      "vintage": 2024,
+      "priceCentsPerTonne": 11613,
+      "availableTonnes": 3060,
+      "sub": {
+        "additionality": 84,
+        "durability": 70,
+        "mrv": 67,
+        "coBenefits": 53,
+        "deliveryRisk": 34
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Sweden with a 2024 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-007",
+      "name": "Tirdoken Pyrolysis Facility",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Finland",
+      "vintage": 2022,
+      "priceCentsPerTonne": 13646,
+      "availableTonnes": 8660,
+      "sub": {
+        "additionality": 84,
+        "durability": 84,
+        "mrv": 66,
+        "coBenefits": 72,
+        "deliveryRisk": 47
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Finland with a 2022 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-008",
+      "name": "Brenquegas Pyrolysis Facility",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Canada",
+      "vintage": 2025,
+      "priceCentsPerTonne": 9617,
+      "availableTonnes": 5160,
+      "sub": {
+        "additionality": 64,
+        "durability": 82,
+        "mrv": 76,
+        "coBenefits": 68,
+        "deliveryRisk": 47
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Canada with a 2025 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-009",
+      "name": "Sellilin Biochar Initiative",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Germany",
+      "vintage": 2021,
+      "priceCentsPerTonne": 10986,
+      "availableTonnes": 6350,
+      "sub": {
+        "additionality": 81,
+        "durability": 75,
+        "mrv": 58,
+        "coBenefits": 50,
+        "deliveryRisk": 44
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Germany with a 2021 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-010",
+      "name": "Brensabyn Biochar Works",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Finland",
+      "vintage": 2023,
+      "priceCentsPerTonne": 16041,
+      "availableTonnes": 3010,
+      "sub": {
+        "additionality": 81,
+        "durability": 69,
+        "mrv": 69,
+        "coBenefits": 49,
+        "deliveryRisk": 35
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Finland with a 2023 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-011",
+      "name": "Kelrubyn Pyrolysis Facility",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Germany",
+      "vintage": 2024,
+      "priceCentsPerTonne": 12231,
+      "availableTonnes": 4590,
+      "sub": {
+        "additionality": 59,
+        "durability": 76,
+        "mrv": 58,
+        "coBenefits": 46,
+        "deliveryRisk": 33
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Germany with a 2024 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-012",
+      "name": "Kelviholm Pyrolysis Facility",
+      "pathway": "removal",
+      "method": "biochar",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Sweden",
+      "vintage": 2021,
+      "priceCentsPerTonne": 15046,
+      "availableTonnes": 7520,
+      "sub": {
+        "additionality": 56,
+        "durability": 80,
+        "mrv": 52,
+        "coBenefits": 66,
+        "deliveryRisk": 36
+      },
+      "description": "Converts residual biomass into biochar through slow pyrolysis and works the carbon into agricultural soils. Located in Sweden with a 2021 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-013",
+      "name": "Selligas DAC Facility",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Canada",
+      "vintage": 2026,
+      "priceCentsPerTonne": 44821,
+      "availableTonnes": 3670,
+      "sub": {
+        "additionality": 80,
+        "durability": 93,
+        "mrv": 98,
+        "coBenefits": 21,
+        "deliveryRisk": 50
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in Canada with a 2026 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-014",
+      "name": "Morliton Direct Air Capture Hub",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Norway",
+      "vintage": 2025,
+      "priceCentsPerTonne": 38774,
+      "availableTonnes": 3680,
+      "sub": {
+        "additionality": 91,
+        "durability": 98,
+        "mrv": 98,
+        "coBenefits": 27,
+        "deliveryRisk": 54
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in Norway with a 2025 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-015",
+      "name": "Osksadal Direct Air Capture Hub",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Canada",
+      "vintage": 2025,
+      "priceCentsPerTonne": 53611,
+      "availableTonnes": 3080,
+      "sub": {
+        "additionality": 95,
+        "durability": 91,
+        "mrv": 96,
+        "coBenefits": 32,
+        "deliveryRisk": 36
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in Canada with a 2025 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-016",
+      "name": "Vorneton DAC Facility",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Switzerland",
+      "vintage": 2023,
+      "priceCentsPerTonne": 45733,
+      "availableTonnes": 3200,
+      "sub": {
+        "additionality": 96,
+        "durability": 94,
+        "mrv": 76,
+        "coBenefits": 20,
+        "deliveryRisk": 42
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in Switzerland with a 2023 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-017",
+      "name": "Talsarra Air Capture Plant",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Skelvara Offset Ledger",
+      "country": "United States",
+      "vintage": 2024,
+      "priceCentsPerTonne": 48919,
+      "availableTonnes": 460,
+      "sub": {
+        "additionality": 98,
+        "durability": 98,
+        "mrv": 82,
+        "coBenefits": 26,
+        "deliveryRisk": 55
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in United States with a 2024 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-018",
+      "name": "Dunpodal Air Capture Plant",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Skelvara Offset Ledger",
+      "country": "United States",
+      "vintage": 2023,
+      "priceCentsPerTonne": 51524,
+      "availableTonnes": 420,
+      "sub": {
+        "additionality": 77,
+        "durability": 98,
+        "mrv": 75,
+        "coBenefits": 21,
+        "deliveryRisk": 43
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in United States with a 2023 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-019",
+      "name": "Taldomor DAC Facility",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Norway",
+      "vintage": 2025,
+      "priceCentsPerTonne": 56410,
+      "availableTonnes": 2380,
+      "sub": {
+        "additionality": 97,
+        "durability": 86,
+        "mrv": 89,
+        "coBenefits": 23,
+        "deliveryRisk": 59
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in Norway with a 2025 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-020",
+      "name": "Seltewick Direct Air Capture Hub",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Switzerland",
+      "vintage": 2024,
+      "priceCentsPerTonne": 39752,
+      "availableTonnes": 3850,
+      "sub": {
+        "additionality": 74,
+        "durability": 98,
+        "mrv": 98,
+        "coBenefits": 35,
+        "deliveryRisk": 54
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in Switzerland with a 2024 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-021",
+      "name": "Naldogas DAC Facility",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Norway",
+      "vintage": 2023,
+      "priceCentsPerTonne": 39412,
+      "availableTonnes": 1260,
+      "sub": {
+        "additionality": 90,
+        "durability": 85,
+        "mrv": 79,
+        "coBenefits": 26,
+        "deliveryRisk": 44
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in Norway with a 2023 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-022",
+      "name": "Naldolin DAC Facility",
+      "pathway": "removal",
+      "method": "dac",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Norway",
+      "vintage": 2023,
+      "priceCentsPerTonne": 59783,
+      "availableTonnes": 1280,
+      "sub": {
+        "additionality": 77,
+        "durability": 84,
+        "mrv": 98,
+        "coBenefits": 28,
+        "deliveryRisk": 56
+      },
+      "description": "Captures carbon dioxide directly from ambient air and stores it in geological formations under long-term monitoring. Located in Norway with a 2023 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-023",
+      "name": "Brentebyn Reforestation Project",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Brazil",
+      "vintage": 2022,
+      "priceCentsPerTonne": 2867,
+      "availableTonnes": 35070,
+      "sub": {
+        "additionality": 41,
+        "durability": 51,
+        "mrv": 65,
+        "coBenefits": 94,
+        "deliveryRisk": 48
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Brazil with a 2022 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-024",
+      "name": "Dunvidal Afforestation Programme",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Brazil",
+      "vintage": 2022,
+      "priceCentsPerTonne": 1208,
+      "availableTonnes": 106890,
+      "sub": {
+        "additionality": 50,
+        "durability": 45,
+        "mrv": 40,
+        "coBenefits": 85,
+        "deliveryRisk": 42
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Brazil with a 2022 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-025",
+      "name": "Galsabyn Forest Protection Compact",
+      "pathway": "avoidance",
+      "method": "reforestation",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Vietnam",
+      "vintage": 2021,
+      "priceCentsPerTonne": 3297,
+      "availableTonnes": 52770,
+      "sub": {
+        "additionality": 54,
+        "durability": 45,
+        "mrv": 40,
+        "coBenefits": 79,
+        "deliveryRisk": 42
+      },
+      "description": "Protects standing forest from documented clearing pressure, avoiding the emissions its loss would release. Located in Vietnam with a 2021 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-026",
+      "name": "Oskmawick Forest Conservation Area",
+      "pathway": "avoidance",
+      "method": "reforestation",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Indonesia",
+      "vintage": 2022,
+      "priceCentsPerTonne": 1794,
+      "availableTonnes": 90860,
+      "sub": {
+        "additionality": 61,
+        "durability": 53,
+        "mrv": 45,
+        "coBenefits": 72,
+        "deliveryRisk": 40
+      },
+      "description": "Protects standing forest from documented clearing pressure, avoiding the emissions its loss would release. Located in Indonesia with a 2022 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-027",
+      "name": "Talpogas Forest Conservation Area",
+      "pathway": "avoidance",
+      "method": "reforestation",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Colombia",
+      "vintage": 2022,
+      "priceCentsPerTonne": 2829,
+      "availableTonnes": 110570,
+      "sub": {
+        "additionality": 46,
+        "durability": 35,
+        "mrv": 51,
+        "coBenefits": 82,
+        "deliveryRisk": 51
+      },
+      "description": "Protects standing forest from documented clearing pressure, avoiding the emissions its loss would release. Located in Colombia with a 2022 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-028",
+      "name": "Harlimor Forest Conservation Area",
+      "pathway": "avoidance",
+      "method": "reforestation",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Indonesia",
+      "vintage": 2019,
+      "priceCentsPerTonne": 1963,
+      "availableTonnes": 106650,
+      "sub": {
+        "additionality": 52,
+        "durability": 38,
+        "mrv": 65,
+        "coBenefits": 71,
+        "deliveryRisk": 51
+      },
+      "description": "Protects standing forest from documented clearing pressure, avoiding the emissions its loss would release. Located in Indonesia with a 2019 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-029",
+      "name": "Keldoholm Forest Conservation Area",
+      "pathway": "avoidance",
+      "method": "reforestation",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Indonesia",
+      "vintage": 2024,
+      "priceCentsPerTonne": 3484,
+      "availableTonnes": 66260,
+      "sub": {
+        "additionality": 54,
+        "durability": 32,
+        "mrv": 52,
+        "coBenefits": 76,
+        "deliveryRisk": 54
+      },
+      "description": "Protects standing forest from documented clearing pressure, avoiding the emissions its loss would release. Located in Indonesia with a 2024 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-030",
+      "name": "Fennelin Reforestation Project",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Kenya",
+      "vintage": 2022,
+      "priceCentsPerTonne": 1468,
+      "availableTonnes": 58640,
+      "sub": {
+        "additionality": 40,
+        "durability": 47,
+        "mrv": 66,
+        "coBenefits": 70,
+        "deliveryRisk": 33
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Kenya with a 2022 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-031",
+      "name": "Talnemor Reforestation Project",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Brazil",
+      "vintage": 2019,
+      "priceCentsPerTonne": 1349,
+      "availableTonnes": 53760,
+      "sub": {
+        "additionality": 41,
+        "durability": 33,
+        "mrv": 45,
+        "coBenefits": 68,
+        "deliveryRisk": 34
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Brazil with a 2019 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-032",
+      "name": "Kelnerra Watershed Restoration",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Indonesia",
+      "vintage": 2022,
+      "priceCentsPerTonne": 2427,
+      "availableTonnes": 59250,
+      "sub": {
+        "additionality": 39,
+        "durability": 52,
+        "mrv": 48,
+        "coBenefits": 96,
+        "deliveryRisk": 49
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Indonesia with a 2022 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-033",
+      "name": "Galtewick Forest Protection Compact",
+      "pathway": "avoidance",
+      "method": "reforestation",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Brazil",
+      "vintage": 2021,
+      "priceCentsPerTonne": 2149,
+      "availableTonnes": 110830,
+      "sub": {
+        "additionality": 53,
+        "durability": 47,
+        "mrv": 47,
+        "coBenefits": 80,
+        "deliveryRisk": 54
+      },
+      "description": "Protects standing forest from documented clearing pressure, avoiding the emissions its loss would release. Located in Brazil with a 2021 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-034",
+      "name": "Talsafield Reforestation Project",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Kenya",
+      "vintage": 2019,
+      "priceCentsPerTonne": 1208,
+      "availableTonnes": 81200,
+      "sub": {
+        "additionality": 58,
+        "durability": 53,
+        "mrv": 64,
+        "coBenefits": 94,
+        "deliveryRisk": 40
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Kenya with a 2019 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-035",
+      "name": "Vorpogas Watershed Restoration",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Brazil",
+      "vintage": 2022,
+      "priceCentsPerTonne": 3173,
+      "availableTonnes": 84630,
+      "sub": {
+        "additionality": 68,
+        "durability": 32,
+        "mrv": 68,
+        "coBenefits": 94,
+        "deliveryRisk": 33
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Brazil with a 2022 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-036",
+      "name": "Harmalin Afforestation Programme",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Indonesia",
+      "vintage": 2021,
+      "priceCentsPerTonne": 2327,
+      "availableTonnes": 78920,
+      "sub": {
+        "additionality": 68,
+        "durability": 32,
+        "mrv": 58,
+        "coBenefits": 93,
+        "deliveryRisk": 30
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Indonesia with a 2021 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-037",
+      "name": "Fensaholm Afforestation Programme",
+      "pathway": "removal",
+      "method": "reforestation",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Ghana",
+      "vintage": 2025,
+      "priceCentsPerTonne": 2348,
+      "availableTonnes": 42540,
+      "sub": {
+        "additionality": 48,
+        "durability": 35,
+        "mrv": 67,
+        "coBenefits": 90,
+        "deliveryRisk": 37
+      },
+      "description": "Plants and manages native tree species on degraded land, sequestering carbon in growing biomass over decades. Located in Ghana with a 2025 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-038",
+      "name": "Selviwick Forest Conservation Area",
+      "pathway": "avoidance",
+      "method": "reforestation",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Brazil",
+      "vintage": 2025,
+      "priceCentsPerTonne": 941,
+      "availableTonnes": 87130,
+      "sub": {
+        "additionality": 44,
+        "durability": 54,
+        "mrv": 50,
+        "coBenefits": 94,
+        "deliveryRisk": 45
+      },
+      "description": "Protects standing forest from documented clearing pressure, avoiding the emissions its loss would release. Located in Brazil with a 2025 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-039",
+      "name": "Galquelin Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Bangladesh",
+      "vintage": 2020,
+      "priceCentsPerTonne": 419,
+      "availableTonnes": 197360,
+      "sub": {
+        "additionality": 67,
+        "durability": 32,
+        "mrv": 42,
+        "coBenefits": 98,
+        "deliveryRisk": 20
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Bangladesh with a 2020 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-040",
+      "name": "Harsaton Household Stove Initiative",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Bangladesh",
+      "vintage": 2022,
+      "priceCentsPerTonne": 665,
+      "availableTonnes": 60560,
+      "sub": {
+        "additionality": 74,
+        "durability": 21,
+        "mrv": 38,
+        "coBenefits": 84,
+        "deliveryRisk": 27
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Bangladesh with a 2022 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-041",
+      "name": "Galvilin Household Stove Initiative",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Uganda",
+      "vintage": 2024,
+      "priceCentsPerTonne": 622,
+      "availableTonnes": 70430,
+      "sub": {
+        "additionality": 59,
+        "durability": 28,
+        "mrv": 38,
+        "coBenefits": 93,
+        "deliveryRisk": 42
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Uganda with a 2024 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-042",
+      "name": "Tirsafield Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Malawi",
+      "vintage": 2022,
+      "priceCentsPerTonne": 1357,
+      "availableTonnes": 166130,
+      "sub": {
+        "additionality": 50,
+        "durability": 39,
+        "mrv": 37,
+        "coBenefits": 98,
+        "deliveryRisk": 39
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Malawi with a 2022 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-043",
+      "name": "Keldalin Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Uganda",
+      "vintage": 2020,
+      "priceCentsPerTonne": 517,
+      "availableTonnes": 185840,
+      "sub": {
+        "additionality": 57,
+        "durability": 32,
+        "mrv": 32,
+        "coBenefits": 86,
+        "deliveryRisk": 21
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Uganda with a 2020 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-044",
+      "name": "Brenpogas Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Uganda",
+      "vintage": 2020,
+      "priceCentsPerTonne": 1275,
+      "availableTonnes": 163580,
+      "sub": {
+        "additionality": 69,
+        "durability": 26,
+        "mrv": 37,
+        "coBenefits": 84,
+        "deliveryRisk": 24
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Uganda with a 2020 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-045",
+      "name": "Ruddagas Household Stove Initiative",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Malawi",
+      "vintage": 2019,
+      "priceCentsPerTonne": 449,
+      "availableTonnes": 89480,
+      "sub": {
+        "additionality": 55,
+        "durability": 30,
+        "mrv": 33,
+        "coBenefits": 81,
+        "deliveryRisk": 34
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Malawi with a 2019 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-046",
+      "name": "Kelbobyn Household Stove Initiative",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Uganda",
+      "vintage": 2023,
+      "priceCentsPerTonne": 1249,
+      "availableTonnes": 174480,
+      "sub": {
+        "additionality": 66,
+        "durability": 23,
+        "mrv": 56,
+        "coBenefits": 98,
+        "deliveryRisk": 21
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Uganda with a 2023 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-047",
+      "name": "Kelquevia Household Stove Initiative",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Bangladesh",
+      "vintage": 2019,
+      "priceCentsPerTonne": 1110,
+      "availableTonnes": 150110,
+      "sub": {
+        "additionality": 75,
+        "durability": 19,
+        "mrv": 31,
+        "coBenefits": 82,
+        "deliveryRisk": 22
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Bangladesh with a 2019 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-048",
+      "name": "Selruwick Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Bangladesh",
+      "vintage": 2021,
+      "priceCentsPerTonne": 530,
+      "availableTonnes": 130580,
+      "sub": {
+        "additionality": 68,
+        "durability": 17,
+        "mrv": 46,
+        "coBenefits": 98,
+        "deliveryRisk": 19
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Bangladesh with a 2021 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-049",
+      "name": "Brendalin Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Rwanda",
+      "vintage": 2024,
+      "priceCentsPerTonne": 454,
+      "availableTonnes": 138200,
+      "sub": {
+        "additionality": 71,
+        "durability": 40,
+        "mrv": 36,
+        "coBenefits": 97,
+        "deliveryRisk": 40
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Rwanda with a 2024 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-050",
+      "name": "Brenvivia Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Uganda",
+      "vintage": 2022,
+      "priceCentsPerTonne": 877,
+      "availableTonnes": 82500,
+      "sub": {
+        "additionality": 53,
+        "durability": 24,
+        "mrv": 41,
+        "coBenefits": 86,
+        "deliveryRisk": 16
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Uganda with a 2022 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-051",
+      "name": "Fenlibyn Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Malawi",
+      "vintage": 2021,
+      "priceCentsPerTonne": 613,
+      "availableTonnes": 187860,
+      "sub": {
+        "additionality": 48,
+        "durability": 17,
+        "mrv": 31,
+        "coBenefits": 80,
+        "deliveryRisk": 37
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Malawi with a 2021 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-052",
+      "name": "Brenteken Clean Cookstove Programme",
+      "pathway": "avoidance",
+      "method": "cookstoves",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Rwanda",
+      "vintage": 2021,
+      "priceCentsPerTonne": 475,
+      "availableTonnes": 148340,
+      "sub": {
+        "additionality": 44,
+        "durability": 33,
+        "mrv": 38,
+        "coBenefits": 98,
+        "deliveryRisk": 18
+      },
+      "description": "Distributes efficient household stoves that cut fuelwood demand, avoiding emissions and indoor air pollution. Located in Rwanda with a 2021 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-053",
+      "name": "Vormadal Regenerative Grazing Initiative",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Argentina",
+      "vintage": 2025,
+      "priceCentsPerTonne": 2288,
+      "availableTonnes": 71610,
+      "sub": {
+        "additionality": 60,
+        "durability": 50,
+        "mrv": 32,
+        "coBenefits": 75,
+        "deliveryRisk": 44
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in Argentina with a 2025 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-054",
+      "name": "Harquemor Soil Carbon Programme",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Skelvara Offset Ledger",
+      "country": "United States",
+      "vintage": 2026,
+      "priceCentsPerTonne": 3144,
+      "availableTonnes": 61330,
+      "sub": {
+        "additionality": 61,
+        "durability": 36,
+        "mrv": 53,
+        "coBenefits": 63,
+        "deliveryRisk": 42
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in United States with a 2026 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-055",
+      "name": "Dunmavia Cover Cropping Scheme",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Australia",
+      "vintage": 2024,
+      "priceCentsPerTonne": 3302,
+      "availableTonnes": 14510,
+      "sub": {
+        "additionality": 43,
+        "durability": 41,
+        "mrv": 29,
+        "coBenefits": 84,
+        "deliveryRisk": 39
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in Australia with a 2024 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-056",
+      "name": "Morpoholm Soil Carbon Programme",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Skelvara Offset Ledger",
+      "country": "France",
+      "vintage": 2023,
+      "priceCentsPerTonne": 2599,
+      "availableTonnes": 43970,
+      "sub": {
+        "additionality": 54,
+        "durability": 28,
+        "mrv": 44,
+        "coBenefits": 66,
+        "deliveryRisk": 29
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in France with a 2023 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-057",
+      "name": "Dunmalin Cover Cropping Scheme",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Argentina",
+      "vintage": 2024,
+      "priceCentsPerTonne": 2149,
+      "availableTonnes": 45910,
+      "sub": {
+        "additionality": 46,
+        "durability": 43,
+        "mrv": 32,
+        "coBenefits": 73,
+        "deliveryRisk": 34
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in Argentina with a 2024 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-058",
+      "name": "Oskbolin Regenerative Grazing Initiative",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Australia",
+      "vintage": 2023,
+      "priceCentsPerTonne": 3406,
+      "availableTonnes": 61710,
+      "sub": {
+        "additionality": 65,
+        "durability": 31,
+        "mrv": 27,
+        "coBenefits": 81,
+        "deliveryRisk": 37
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in Australia with a 2023 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-059",
+      "name": "Tirruholm Regenerative Grazing Initiative",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Spain",
+      "vintage": 2024,
+      "priceCentsPerTonne": 2959,
+      "availableTonnes": 75800,
+      "sub": {
+        "additionality": 51,
+        "durability": 48,
+        "mrv": 36,
+        "coBenefits": 74,
+        "deliveryRisk": 44
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in Spain with a 2024 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-060",
+      "name": "Taldolin Grassland Conservation Compact",
+      "pathway": "avoidance",
+      "method": "soil_carbon",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Argentina",
+      "vintage": 2024,
+      "priceCentsPerTonne": 3264,
+      "availableTonnes": 69500,
+      "sub": {
+        "additionality": 47,
+        "durability": 52,
+        "mrv": 54,
+        "coBenefits": 62,
+        "deliveryRisk": 42
+      },
+      "description": "Keeps carbon-rich grassland out of conversion to cropland, avoiding the soil carbon losses tillage would cause. Located in Argentina with a 2024 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-061",
+      "name": "Dunrufield Regenerative Grazing Initiative",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Australia",
+      "vintage": 2022,
+      "priceCentsPerTonne": 4331,
+      "availableTonnes": 39850,
+      "sub": {
+        "additionality": 61,
+        "durability": 44,
+        "mrv": 44,
+        "coBenefits": 70,
+        "deliveryRisk": 28
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in Australia with a 2022 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-062",
+      "name": "Morvibyn Cover Cropping Scheme",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Skelvara Offset Ledger",
+      "country": "France",
+      "vintage": 2022,
+      "priceCentsPerTonne": 3359,
+      "availableTonnes": 41850,
+      "sub": {
+        "additionality": 67,
+        "durability": 44,
+        "mrv": 52,
+        "coBenefits": 83,
+        "deliveryRisk": 25
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in France with a 2022 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-063",
+      "name": "Tirpowick Regenerative Grazing Initiative",
+      "pathway": "removal",
+      "method": "soil_carbon",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Spain",
+      "vintage": 2020,
+      "priceCentsPerTonne": 2660,
+      "availableTonnes": 43460,
+      "sub": {
+        "additionality": 70,
+        "durability": 44,
+        "mrv": 28,
+        "coBenefits": 67,
+        "deliveryRisk": 40
+      },
+      "description": "Shifts farmland to regenerative practices that build soil organic carbon, verified through periodic sampling. Located in Spain with a 2020 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-064",
+      "name": "Tirlivia Grassland Conservation Compact",
+      "pathway": "avoidance",
+      "method": "soil_carbon",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Argentina",
+      "vintage": 2023,
+      "priceCentsPerTonne": 2395,
+      "availableTonnes": 68490,
+      "sub": {
+        "additionality": 68,
+        "durability": 29,
+        "mrv": 30,
+        "coBenefits": 70,
+        "deliveryRisk": 42
+      },
+      "description": "Keeps carbon-rich grassland out of conversion to cropland, avoiding the soil carbon losses tillage would cause. Located in Argentina with a 2023 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-065",
+      "name": "Galmaholm Grassland Conservation Compact",
+      "pathway": "avoidance",
+      "method": "soil_carbon",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "United States",
+      "vintage": 2024,
+      "priceCentsPerTonne": 4173,
+      "availableTonnes": 73250,
+      "sub": {
+        "additionality": 46,
+        "durability": 46,
+        "mrv": 42,
+        "coBenefits": 78,
+        "deliveryRisk": 40
+      },
+      "description": "Keeps carbon-rich grassland out of conversion to cropland, avoiding the soil carbon losses tillage would cause. Located in United States with a 2024 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-066",
+      "name": "Galdorra Grassland Conservation Compact",
+      "pathway": "avoidance",
+      "method": "soil_carbon",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Argentina",
+      "vintage": 2024,
+      "priceCentsPerTonne": 3730,
+      "availableTonnes": 74390,
+      "sub": {
+        "additionality": 53,
+        "durability": 29,
+        "mrv": 42,
+        "coBenefits": 58,
+        "deliveryRisk": 34
+      },
+      "description": "Keeps carbon-rich grassland out of conversion to cropland, avoiding the soil carbon losses tillage would cause. Located in Argentina with a 2024 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-067",
+      "name": "Dunteton Basalt Spreading Programme",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Quillmara Carbon Registry",
+      "country": "United States",
+      "vintage": 2026,
+      "priceCentsPerTonne": 29222,
+      "availableTonnes": 8700,
+      "sub": {
+        "additionality": 85,
+        "durability": 98,
+        "mrv": 56,
+        "coBenefits": 60,
+        "deliveryRisk": 64
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in United States with a 2026 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-068",
+      "name": "Tirsawick Rock Weathering Project",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Netherlands",
+      "vintage": 2023,
+      "priceCentsPerTonne": 29626,
+      "availableTonnes": 7480,
+      "sub": {
+        "additionality": 89,
+        "durability": 98,
+        "mrv": 67,
+        "coBenefits": 34,
+        "deliveryRisk": 58
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in Netherlands with a 2023 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-069",
+      "name": "Dunnemor Rock Weathering Project",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Skelvara Offset Ledger",
+      "country": "Netherlands",
+      "vintage": 2024,
+      "priceCentsPerTonne": 16785,
+      "availableTonnes": 4240,
+      "sub": {
+        "additionality": 80,
+        "durability": 96,
+        "mrv": 44,
+        "coBenefits": 50,
+        "deliveryRisk": 39
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in Netherlands with a 2024 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-070",
+      "name": "Naldorra Enhanced Weathering Trial",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Vorquenna Climate Standard",
+      "country": "United Kingdom",
+      "vintage": 2022,
+      "priceCentsPerTonne": 20807,
+      "availableTonnes": 5890,
+      "sub": {
+        "additionality": 74,
+        "durability": 98,
+        "mrv": 50,
+        "coBenefits": 52,
+        "deliveryRisk": 52
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in United Kingdom with a 2022 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-071",
+      "name": "Vorlivia Basalt Spreading Programme",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "India",
+      "vintage": 2023,
+      "priceCentsPerTonne": 24148,
+      "availableTonnes": 8750,
+      "sub": {
+        "additionality": 94,
+        "durability": 98,
+        "mrv": 66,
+        "coBenefits": 34,
+        "deliveryRisk": 42
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in India with a 2023 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-072",
+      "name": "Brentegas Basalt Spreading Programme",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Netherlands",
+      "vintage": 2024,
+      "priceCentsPerTonne": 30623,
+      "availableTonnes": 9100,
+      "sub": {
+        "additionality": 78,
+        "durability": 96,
+        "mrv": 63,
+        "coBenefits": 35,
+        "deliveryRisk": 42
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in Netherlands with a 2024 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-073",
+      "name": "Vordaton Enhanced Weathering Trial",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "Brazil",
+      "vintage": 2025,
+      "priceCentsPerTonne": 22772,
+      "availableTonnes": 5920,
+      "sub": {
+        "additionality": 93,
+        "durability": 89,
+        "mrv": 56,
+        "coBenefits": 41,
+        "deliveryRisk": 43
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in Brazil with a 2025 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-074",
+      "name": "Fenneton Basalt Spreading Programme",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "India",
+      "vintage": 2025,
+      "priceCentsPerTonne": 25146,
+      "availableTonnes": 2360,
+      "sub": {
+        "additionality": 71,
+        "durability": 88,
+        "mrv": 67,
+        "coBenefits": 41,
+        "deliveryRisk": 52
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in India with a 2025 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-075",
+      "name": "Galnegas Rock Weathering Project",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Vorquenna Climate Standard",
+      "country": "United States",
+      "vintage": 2026,
+      "priceCentsPerTonne": 31932,
+      "availableTonnes": 9150,
+      "sub": {
+        "additionality": 98,
+        "durability": 95,
+        "mrv": 65,
+        "coBenefits": 32,
+        "deliveryRisk": 46
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in United States with a 2026 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-076",
+      "name": "Harboken Enhanced Weathering Trial",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Skelvara Offset Ledger",
+      "country": "United States",
+      "vintage": 2022,
+      "priceCentsPerTonne": 19155,
+      "availableTonnes": 6550,
+      "sub": {
+        "additionality": 95,
+        "durability": 84,
+        "mrv": 49,
+        "coBenefits": 39,
+        "deliveryRisk": 54
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in United States with a 2022 vintage, listed under the Skelvara Offset Ledger."
+    },
+    {
+      "id": "prj-077",
+      "name": "Rudsavia Rock Weathering Project",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Ymberlyn Verification Compact",
+      "country": "United States",
+      "vintage": 2024,
+      "priceCentsPerTonne": 33594,
+      "availableTonnes": 5190,
+      "sub": {
+        "additionality": 98,
+        "durability": 98,
+        "mrv": 45,
+        "coBenefits": 40,
+        "deliveryRisk": 47
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in United States with a 2024 vintage, listed under the Ymberlyn Verification Compact."
+    },
+    {
+      "id": "prj-078",
+      "name": "Brenbowick Rock Weathering Project",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Vorquenna Climate Standard",
+      "country": "Netherlands",
+      "vintage": 2025,
+      "priceCentsPerTonne": 15726,
+      "availableTonnes": 3920,
+      "sub": {
+        "additionality": 69,
+        "durability": 93,
+        "mrv": 49,
+        "coBenefits": 58,
+        "deliveryRisk": 62
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in Netherlands with a 2025 vintage, listed under the Vorquenna Climate Standard."
+    },
+    {
+      "id": "prj-079",
+      "name": "Selsamor Basalt Spreading Programme",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Netherlands",
+      "vintage": 2023,
+      "priceCentsPerTonne": 15670,
+      "availableTonnes": 1810,
+      "sub": {
+        "additionality": 75,
+        "durability": 90,
+        "mrv": 72,
+        "coBenefits": 54,
+        "deliveryRisk": 36
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in Netherlands with a 2023 vintage, listed under the Quillmara Carbon Registry."
+    },
+    {
+      "id": "prj-080",
+      "name": "Galdabyn Enhanced Weathering Trial",
+      "pathway": "removal",
+      "method": "enhanced_weathering",
+      "registry": "Quillmara Carbon Registry",
+      "country": "Netherlands",
+      "vintage": 2026,
+      "priceCentsPerTonne": 20715,
+      "availableTonnes": 3680,
+      "sub": {
+        "additionality": 74,
+        "durability": 80,
+        "mrv": 62,
+        "coBenefits": 53,
+        "deliveryRisk": 46
+      },
+      "description": "Spreads finely ground silicate rock on farmland, where natural weathering binds atmospheric carbon dioxide as bicarbonate. Located in Netherlands with a 2026 vintage, listed under the Quillmara Carbon Registry."
+    }
+  ]
+}

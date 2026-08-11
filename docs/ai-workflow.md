@@ -21,3 +21,23 @@ Format: `date — phase — what happened — what fixed it`.
 - 2026-08-11 — P1 — first draft of the drivers per-dimension test contained
   a redundant ternary (`dimension === "deliveryRisk" ? 50 : 50`) — caught
   on post-commit re-read, cleaned up in a follow-up refactor commit.
+- 2026-08-11 — P2 — this machine has no Docker, but port 5432 was already
+  served by a Homebrew postgresql@17 — created the `klimafolio` role/db
+  there so the repo's standard `DATABASE_URL` works unchanged; CI keeps the
+  `postgres:16` service container as the reference environment.
+- 2026-08-11 — P2 — generated seed's first draft re-rolled a random registry
+  inside the description template, so a project's prose could contradict its
+  `registry` field — caught on pre-run re-read, fixed to reuse the picked
+  value.
+- 2026-08-11 — P2 — seed test used `readFileSync(new URL(...))`, which
+  happy-dom's `URL` global rejects ("must be of scheme file") — switched to
+  a cwd-relative path and pinned DB-touching tests to
+  `@vitest-environment node`.
+- 2026-08-11 — P2 — `drizzle-kit generate` named the migration
+  `0000_outstanding_nomad` — regenerated with `--name
+projects-portfolios-items` so the committed artifact reads like a schema
+  change, not a codename.
+- 2026-08-11 — P2 — `next dev` silently appended a generated "agent rules"
+  block to CLAUDE.md during the curl acceptance check — reverted the edit
+  and set `agentRules: false` in next.config.ts so the working agreement
+  stays hand-maintained.
