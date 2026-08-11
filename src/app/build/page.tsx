@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 
-import { Builder } from "@/ui/builder/Builder.client";
+import { BuilderShell } from "@/ui/builder/BuilderShell.client";
 
 export const metadata: Metadata = {
   title: "Portfolio builder — klimafolio",
@@ -27,7 +28,16 @@ export default function BuildPage() {
           as you type.
         </p>
       </header>
-      <Builder />
+      {/* useSearchParams needs a Suspense boundary to keep the page static */}
+      <Suspense
+        fallback={
+          <p className="py-16 text-center text-sm text-foreground/60">
+            Loading builder…
+          </p>
+        }
+      >
+        <BuilderShell />
+      </Suspense>
     </main>
   );
 }
