@@ -82,6 +82,59 @@ which is a product property (auditability), not a limitation. Texts are
 versioned in git like code. Trade-off: less fluent prose than generated
 text — deliberate for a tool whose claims must be defensible.
 
+## ADR 6 — REST as the public contract; RSC reads via the same internal service
+
+**Context.** The catalog and portfolios are consumed two ways: by Server
+Components rendering pages, and by clients of the documented REST API. If
+pages fetched from the API over HTTP, every server render would pay a
+network hop to itself; if the two paths diverged into separate query code,
+their behavior would drift.
+
+**Decision.** The five REST endpoints under `src/app/api/` are the public
+contract, documented in `docs/api.md`. Internally they are thin: zod-parse →
+`src/server/queries.ts` → JSON. Server Components call the same
+`queries.ts` functions directly; nothing in the app makes HTTP requests to
+itself.
+
+**Consequences.** One implementation serves both consumers, so the REST
+responses and server-rendered pages can never disagree. Handlers stay ≤ ~15
+lines and testable by direct invocation. Trade-off: the REST layer exposes
+whatever shape `queries.ts` returns, so service-layer changes are contract
+changes — accepted, and guarded by handler tests and `docs/api.md`.
+
+## ADR 7 — Postgres-only search and TS-side quality ranking in Tier 1
+
+**Context.** The catalog is ~80 seeded rows. Free-text search could use a
+search engine, and quality filtering/sorting could be pushed into SQL by
+storing computed scores (rejected in ADR 4) or duplicating the rubric in
+SQL (drift risk).
+
+**Decision.** SQL narrows on indexed columns (`pathway`, `vintage`,
+`price_cents_per_tonne`) plus equality and `ILIKE` matches; the service
+layer then computes quality via the domain module and applies the quality
+filter, all sorting, and pagination in TypeScript on the narrowed result.
+
+**Consequences.** One rubric implementation, zero extra infrastructure, and
+correctness is easy to test (sort order is asserted against domain scoring).
+Trade-off: this does not scale past a few thousand rows — the documented
+migration path is DB-side ranking or a search engine (PLAN.md Tier 3),
+deliberately not built now.
+
+## ADR 8 — Slug-as-capability sharing; no auth in Tier 1
+
+**Context.** Visitors save and share portfolios, but Tier 1 has no accounts.
+Sharing needs an identifier that is easy to pass around yet not enumerable.
+
+**Decision.** Each portfolio gets an unguessable 12-character base36 slug
+derived from `crypto.randomUUID()` at creation. Knowing the slug is the
+capability: `GET`/`PUT /api/portfolios/:slug` and the read-only share page
+operate on it. Slugs never change on update.
+
+**Consequences.** Sharing is one URL with no login friction; ~62 bits of
+randomness makes guessing impractical. Trade-off: anyone with the link can
+edit via PUT until auth lands (Tier 3), and leaked links cannot be revoked —
+acceptable for synthetic portfolio data, and stated in the docs.
+
 ## ADR 9 — Vercel + Neon + GitHub Actions; docker-compose Postgres for local/CI
 
 **Context.** The project should be live from Phase 0 so every later phase
