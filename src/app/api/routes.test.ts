@@ -96,6 +96,18 @@ describe("POST /api/portfolios", () => {
     createdSlugs.push(data.slug);
   });
 
+  it("rejects an unknown projectId with 400, not a bare 500", async () => {
+    const response = await postPortfolios(
+      jsonRequest("POST", {
+        ...validBody,
+        allocations: [{ projectId: "prj-999", tonnes: 10 }],
+      }),
+    );
+    expect(response.status).toBe(400);
+    const data = await response.json();
+    expect(data.error).toBe("unknown projectId: prj-999");
+  });
+
   it("rejects empty allocations with 400", async () => {
     const response = await postPortfolios(
       jsonRequest("POST", { ...validBody, allocations: [] }),

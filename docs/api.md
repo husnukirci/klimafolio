@@ -97,10 +97,11 @@ deterministic explanations:
 ```
 
 - `name`: 1–200 characters.
-- `target` fields are each nullable and may be omitted (treated as `null` =
-  no target for that check). `budgetCents` int ≥ 0; `minRemovalShare` 0–1;
-  vintages 1990–2100; `qualityFloor` 0–100.
-- `allocations`: non-empty; `tonnes` integer ≥ 1. `projectId` must exist.
+- `target` is required but may be `{}`. Its fields are each nullable and may
+  be omitted (treated as `null` = no target for that check). `budgetCents`
+  int ≥ 0; `minRemovalShare` 0–1; vintages 1990–2100; `qualityFloor` 0–100.
+- `allocations`: non-empty; `tonnes` integer ≥ 1. An unknown `projectId`
+  returns `400` with `{ "error": "unknown projectId: <id>" }`.
 
 ## `POST /api/portfolios`
 
