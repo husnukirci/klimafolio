@@ -41,3 +41,9 @@ projects-portfolios-items` so the committed artifact reads like a schema
   block to CLAUDE.md during the curl acceptance check — reverted the edit
   and set `agentRules: false` in next.config.ts so the working agreement
   stays hand-maintained.
+- 2026-08-11 — P3 — generated detail page returned HTTP 200 for unknown ids:
+  the root loading.tsx put a Suspense boundary above every route, so the 200
+  status line was flushed before `notFound()` ran. curl QA caught it; the
+  first fix attempt (throw notFound in generateMetadata) also failed because
+  Next 16 streams metadata — scoping loading.tsx into a `(catalog)` route
+  group was the actual fix.
