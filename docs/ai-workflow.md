@@ -13,5 +13,5 @@ Format: `date — phase — what happened — what fixed it`.
   `.env.*` with `!.env.example`.
 - 2026-08-11 — P0 — typecheck failed on `LayoutProps` after deleting the
   scaffold's `.next/` (it is a Next-generated global type, not an import) —
-  one `next build` regenerates it; noted so CI order runs build-independent
-  steps against a fresh checkout deliberately.
+  pushed anyway to watch CI catch it on a fresh checkout (it did, run #1);
+  fixed by prefixing the typecheck script with `next typegen`.
