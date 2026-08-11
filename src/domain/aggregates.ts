@@ -14,6 +14,11 @@ export interface Aggregates {
   largestProjectShare: { projectId: string; share: number } | null;
 }
 
+/** Cost of one allocation, in integer cents. */
+export function allocationCostCents(project: Project, tonnes: number): number {
+  return tonnes * project.priceCentsPerTonne;
+}
+
 function resolveProject(
   projects: Record<string, Project>,
   projectId: string,

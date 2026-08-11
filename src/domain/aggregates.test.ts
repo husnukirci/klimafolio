@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Allocation, Project } from "./types";
-import { portfolioAggregates } from "./aggregates";
+import { allocationCostCents, portfolioAggregates } from "./aggregates";
 import { DomainError } from "./errors";
 
 function makeProject(overrides: Partial<Project> & { id: string }): Project {
@@ -133,5 +133,12 @@ describe("portfolioAggregates", () => {
 
     // frozen inputs throw on any mutation attempt in strict mode
     expect(() => portfolioAggregates(projects, allocations)).not.toThrow();
+  });
+});
+
+describe("allocationCostCents", () => {
+  it("prices a single allocation in integer cents", () => {
+    const project = makeProject({ id: "p-alpha", priceCentsPerTonne: 4500 });
+    expect(allocationCostCents(project, 12)).toBe(54_000);
   });
 });
