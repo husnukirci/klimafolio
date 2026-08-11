@@ -36,6 +36,11 @@ beforeEach(() => {
   useDraftStore.getState().reset();
 });
 
+test("setName updates the draft name", () => {
+  useDraftStore.getState().setName("My mix");
+  expect(useDraftStore.getState().name).toBe("My mix");
+});
+
 test("addProject allocates 1 tonne and caches the project", () => {
   useDraftStore.getState().addProject(alpha);
   const state = useDraftStore.getState();
@@ -100,9 +105,18 @@ test("reset restores the empty draft", () => {
   });
 });
 
+test("markSaved records the slug a fresh draft was saved under", () => {
+  expect(useDraftStore.getState().sourceSlug).toBeNull();
+  useDraftStore.getState().markSaved("abc123xyz");
+  expect(useDraftStore.getState().sourceSlug).toBe("abc123xyz");
+  useDraftStore.getState().reset();
+  expect(useDraftStore.getState().sourceSlug).toBeNull();
+});
+
 test("loadFrom replaces the draft with a saved portfolio", () => {
   useDraftStore.getState().addProject(beta);
   useDraftStore.getState().loadFrom({
+    slug: "abc123xyz",
     name: "Saved mix",
     target: {
       budgetCents: 9_000_00,
@@ -115,6 +129,7 @@ test("loadFrom replaces the draft with a saved portfolio", () => {
     projects: [alpha],
   });
   const state = useDraftStore.getState();
+  expect(state.sourceSlug).toBe("abc123xyz");
   expect(state.name).toBe("Saved mix");
   expect(state.target.budgetCents).toBe(9_000_00);
   expect(state.allocations).toEqual({ "prj-a": 25 });

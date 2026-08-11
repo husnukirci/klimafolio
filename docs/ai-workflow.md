@@ -62,3 +62,23 @@ projects-portfolios-items` so the committed artifact reads like a schema
   commit (so the check stays green), and blur snaps the field to the
   clamped value; the check's fail path still guards loaded portfolios and
   is unit-tested in the domain. Deviation recorded in the PR.
+- 2026-08-11 — P5 — generated build-page tests passed singly but failed as a
+  suite with "found multiple elements": the vitest config has no
+  `globals: true`, so testing-library's automatic cleanup never registers
+  and renders accumulate across tests. The generated tests had assumed the
+  default; fixed with an explicit `afterEach(cleanup)` and a comment saying
+  why.
+- 2026-08-11 — P5 — the first two generated designs for slug hydration were
+  rejected by the React hooks lint rules at commit time: reading a ref
+  during render (`react-hooks/refs`), then `setState` inside the sync
+  effect (`react-hooks/set-state-in-effect`). The rules forced the better
+  design — the draft's provenance (`sourceSlug`) belongs in the Zustand
+  store itself, which killed the local bookkeeping state entirely and also
+  gave "which portfolio is this draft from" a single owner.
+- 2026-08-11 — P5 — self-review subagent caught a silent data fork: POST vs
+  PUT was decided from the URL slug alone, so loading `/build?slug=A`,
+  detouring through the catalog, and returning to bare `/build` turned the
+  next save into a new portfolio while the user believed they were updating
+  A. Fixed by backing the URL with the store's `sourceSlug` (which the
+  hydration redesign had conveniently just introduced) and pinned with two
+  new tests; re-verified the flow in the browser.

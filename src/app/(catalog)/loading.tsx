@@ -8,14 +8,14 @@ export default function CatalogLoading() {
     >
       <p className="sr-only">Loading projects…</p>
       <div className="flex flex-col gap-1" aria-hidden>
-        <div className="h-7 w-40 animate-pulse rounded-sm bg-foreground/10" />
-        <div className="h-4 w-96 max-w-full animate-pulse rounded-sm bg-foreground/10" />
+        <div className="h-7 w-40 motion-safe:animate-pulse rounded-sm bg-foreground/10" />
+        <div className="h-4 w-96 max-w-full motion-safe:animate-pulse rounded-sm bg-foreground/10" />
       </div>
       <div className="flex flex-wrap gap-3" aria-hidden>
         {Array.from({ length: 6 }, (_, i) => (
           <div
             key={i}
-            className="h-12 w-32 animate-pulse rounded-sm bg-foreground/10"
+            className="h-12 w-32 motion-safe:animate-pulse rounded-sm bg-foreground/10"
           />
         ))}
       </div>
@@ -23,7 +23,7 @@ export default function CatalogLoading() {
         {Array.from({ length: SKELETON_ROWS }, (_, i) => (
           <div
             key={i}
-            className="h-10 animate-pulse rounded-sm bg-foreground/10"
+            className="h-10 motion-safe:animate-pulse rounded-sm bg-foreground/10"
           />
         ))}
       </div>

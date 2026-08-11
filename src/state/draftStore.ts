@@ -8,9 +8,12 @@ export interface DraftState {
   target: TargetProfile;
   allocations: Record<string, number>;
   projectCache: Record<string, ProjectWithScore>;
+  /** Slug of the saved portfolio this draft came from; null = unsaved. */
+  sourceSlug: string | null;
 }
 
 export interface SavedPortfolio {
+  slug: string;
   name: string;
   target: TargetProfile;
   allocations: Allocation[];
@@ -18,12 +21,14 @@ export interface SavedPortfolio {
 }
 
 export interface DraftActions {
+  setName: (name: string) => void;
   addProject: (project: ProjectWithScore) => void;
   setTonnes: (projectId: string, tonnes: number) => void;
   remove: (projectId: string) => void;
   setTarget: (patch: Partial<TargetProfile>) => void;
   reset: () => void;
   loadFrom: (portfolio: SavedPortfolio) => void;
+  markSaved: (slug: string) => void;
 }
 
 const emptyDraft = (): DraftState => ({
@@ -37,10 +42,13 @@ const emptyDraft = (): DraftState => ({
   },
   allocations: {},
   projectCache: {},
+  sourceSlug: null,
 });
 
 export const useDraftStore = create<DraftState & DraftActions>()((set) => ({
   ...emptyDraft(),
+
+  setName: (name) => set({ name }),
 
   addProject: (project) =>
     set((state) => {
@@ -76,8 +84,11 @@ export const useDraftStore = create<DraftState & DraftActions>()((set) => ({
 
   reset: () => set(emptyDraft()),
 
+  markSaved: (slug) => set({ sourceSlug: slug }),
+
   loadFrom: (portfolio) =>
     set({
+      sourceSlug: portfolio.slug,
       name: portfolio.name,
       target: portfolio.target,
       allocations: Object.fromEntries(

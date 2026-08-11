@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { allocationCostCents } from "../../domain";
@@ -56,8 +57,15 @@ export function AllocationRows() {
 
   if (rows.length === 0) {
     return (
-      <p className="rounded-sm border border-foreground/15 py-8 text-center text-sm text-foreground/60">
-        No projects in the draft yet — add some from the picker.
+      <p className="rounded-sm border border-foreground/15 px-6 py-8 text-center text-sm text-foreground/60">
+        No projects in the draft yet — add some from the picker, or browse the{" "}
+        <Link
+          href="/"
+          className="rounded-xs underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none"
+        >
+          catalog
+        </Link>{" "}
+        with the full filter set.
       </p>
     );
   }
