@@ -26,12 +26,22 @@ export default async function CatalogPage({ searchParams }: PageProps<"/">) {
 
   return (
     <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-6 py-10">
-      <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-tight">klimafolio</h1>
-        <p className="text-sm text-foreground/60">
-          Compose a carbon credit portfolio you can defend. Synthetic dataset;
-          any resemblance to real projects or registries is coincidental.
-        </p>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-semibold tracking-tight">klimafolio</h1>
+          <p className="text-sm text-foreground/60">
+            Compose a carbon credit portfolio you can defend. Synthetic dataset;
+            any resemblance to real projects or registries is coincidental.
+          </p>
+        </div>
+        <nav>
+          <Link
+            href="/build"
+            className="rounded-xs text-sm font-medium underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none"
+          >
+            Portfolio builder →
+          </Link>
+        </nav>
       </header>
 
       <FilterBar registries={registries} />

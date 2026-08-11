@@ -55,6 +55,14 @@ export default async function SharedPortfolioPage({
 
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-6 py-10">
+      <nav aria-label="Breadcrumb">
+        <Link
+          href="/"
+          className="rounded-xs text-sm text-foreground/70 underline-offset-2 hover:underline focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none"
+        >
+          ← Catalog
+        </Link>
+      </nav>
       <header className="flex flex-col gap-2">
         <p className="text-xs tracking-wide text-foreground/60 uppercase">
           Shared portfolio · read-only
