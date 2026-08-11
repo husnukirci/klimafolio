@@ -16,7 +16,7 @@ unguessable slug.
 > companies, registries, or projects is coincidental. The scoring rubric is
 > a demonstration artifact, not investment guidance.
 
-<!-- TODO(release): add live URL here after the Vercel import (PR #7 note) -->
+**Live demo:** [klimafolio-two.vercel.app](https://klimafolio-two.vercel.app) — Vercel + Neon Postgres.
 
 ![The portfolio builder: a project picker on the left; on the right, live
 aggregates (4,000 t, €831,724, blended €207.93/t, weighted quality 77),
