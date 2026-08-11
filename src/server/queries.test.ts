@@ -70,6 +70,7 @@ describe("listProjects", () => {
   });
 
   it("sorts by quality descending, price ascending, vintage descending", async () => {
+    // non-null assertions below: index access is bounded by the loop condition
     const byQuality = (await listProjects({ ...baseFilters })).items;
     for (let i = 1; i < byQuality.length; i++) {
       expect(byQuality[i - 1]!.quality).toBeGreaterThanOrEqual(
@@ -104,6 +105,7 @@ describe("listProjects", () => {
 describe("getProject", () => {
   it("returns a scored project with drivers for a known id", async () => {
     const project = await getProject("prj-001");
+    // non-null assertions below are safe: the toBeNull expectation guards them
     expect(project).not.toBeNull();
     expect(project!.id).toBe("prj-001");
     expect(project!.quality).toBe(overallQuality(project!.sub));
@@ -137,6 +139,7 @@ describe("portfolio round-trip", () => {
     expect(slug).toMatch(/^[0-9a-z]{12}$/);
 
     const loaded = await getPortfolio(slug);
+    // non-null assertions below are safe: the toBeNull expectation guards them
     expect(loaded).not.toBeNull();
     expect(loaded!.name).toBe(data.name);
     expect(loaded!.target).toEqual(data.target);
