@@ -82,3 +82,8 @@ projects-portfolios-items` so the committed artifact reads like a schema
   A. Fixed by backing the URL with the store's `sourceSlug` (which the
   hydration redesign had conveniently just introduced) and pinned with two
   new tests; re-verified the flow in the browser.
+- 2026-08-11 — P6 — the api.md curl audit (every documented param exercised)
+  caught an undocumented 500: POST/PUT with an unknown `projectId` hit the FK
+  constraint uncaught. Fixed with an explicit existence check in the service
+  (`UnknownProjectError` → 400 with the offending ids) and a handler test;
+  also caught that `target` was documented as omittable but is required.
