@@ -4,7 +4,7 @@
 import { inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 
-import { db, pool } from "../db/client";
+import { getDb, getPool } from "../db/client";
 import { portfolios } from "../db/schema";
 import { overallQuality } from "../domain";
 import type { PortfolioData } from "../domain";
@@ -22,9 +22,11 @@ const createdSlugs: string[] = [];
 
 afterAll(async () => {
   if (createdSlugs.length > 0) {
-    await db.delete(portfolios).where(inArray(portfolios.slug, createdSlugs));
+    await getDb()
+      .delete(portfolios)
+      .where(inArray(portfolios.slug, createdSlugs));
   }
-  await pool.end();
+  await getPool().end();
 });
 
 const baseFilters = { sort: "quality", page: 1 } as const;

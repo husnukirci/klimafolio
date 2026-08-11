@@ -1,6 +1,6 @@
 import { and, eq, gte, ilike, inArray, lte, or, type SQL } from "drizzle-orm";
 
-import { db } from "../db/client";
+import { getDb } from "../db/client";
 import { rowToProject } from "../db/mappers";
 import { portfolioItems, portfolios, projects } from "../db/schema";
 import {
@@ -93,7 +93,7 @@ export async function listProjects(
     if (textMatch) conditions.push(textMatch);
   }
 
-  const rows = await db
+  const rows = await getDb()
     .select()
     .from(projects)
     .where(conditions.length > 0 ? and(...conditions) : undefined);
@@ -116,7 +116,7 @@ export async function listProjects(
 
 /** Distinct registry labels, for the catalog's registry filter options. */
 export async function listRegistries(): Promise<string[]> {
-  const rows = await db
+  const rows = await getDb()
     .selectDistinct({ registry: projects.registry })
     .from(projects)
     .orderBy(projects.registry);
@@ -126,7 +126,7 @@ export async function listRegistries(): Promise<string[]> {
 export async function getProject(
   id: string,
 ): Promise<(ProjectWithScore & { drivers: Driver[] }) | null> {
-  const row = await db.select().from(projects).where(eq(projects.id, id));
+  const row = await getDb().select().from(projects).where(eq(projects.id, id));
   if (!row[0]) return null;
   const project = rowToProject(row[0]);
   return { ...withScore(project), drivers: drivers(project.sub) };
@@ -145,7 +145,7 @@ async function assertProjectsExist(
   allocations: PortfolioData["allocations"],
 ): Promise<void> {
   const ids = allocations.map((a) => a.projectId);
-  const rows = await db
+  const rows = await getDb()
     .select({ id: projects.id })
     .from(projects)
     .where(inArray(projects.id, ids));
@@ -164,7 +164,7 @@ export async function createPortfolio(
 ): Promise<{ slug: string }> {
   await assertProjectsExist(data.allocations);
   const slug = newSlug();
-  await db.transaction(async (tx) => {
+  await getDb().transaction(async (tx) => {
     const inserted = await tx
       .insert(portfolios)
       .values({ slug, name: data.name, target: data.target })
@@ -189,14 +189,14 @@ export async function getPortfolio(
 ): Promise<
   (PortfolioData & { slug: string; projects: ProjectWithScore[] }) | null
 > {
-  const found = await db
+  const found = await getDb()
     .select()
     .from(portfolios)
     .where(eq(portfolios.slug, slug));
   const portfolio = found[0];
   if (!portfolio) return null;
 
-  const items = await db
+  const items = await getDb()
     .select({
       projectId: portfolioItems.projectId,
       tonnes: portfolioItems.tonnes,
@@ -223,7 +223,7 @@ export async function updatePortfolio(
   data: PortfolioData,
 ): Promise<boolean> {
   await assertProjectsExist(data.allocations);
-  return db.transaction(async (tx) => {
+  return getDb().transaction(async (tx) => {
     const updated = await tx
       .update(portfolios)
       .set({ name: data.name, target: data.target, updatedAt: new Date() })
