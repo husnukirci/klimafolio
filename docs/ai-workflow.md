@@ -75,3 +75,10 @@ projects-portfolios-items` so the committed artifact reads like a schema
   design — the draft's provenance (`sourceSlug`) belongs in the Zustand
   store itself, which killed the local bookkeeping state entirely and also
   gave "which portfolio is this draft from" a single owner.
+- 2026-08-11 — P5 — self-review subagent caught a silent data fork: POST vs
+  PUT was decided from the URL slug alone, so loading `/build?slug=A`,
+  detouring through the catalog, and returning to bare `/build` turned the
+  next save into a new portfolio while the user believed they were updating
+  A. Fixed by backing the URL with the store's `sourceSlug` (which the
+  hydration redesign had conveniently just introduced) and pinned with two
+  new tests; re-verified the flow in the browser.
