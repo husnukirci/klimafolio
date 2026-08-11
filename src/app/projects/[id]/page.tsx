@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
 import { getProject } from "@/server/queries";
 import { QualityBadge } from "@/ui/QualityBadge";
@@ -12,18 +13,25 @@ import {
   formatTonnes,
 } from "@/ui/format";
 
+// Deduped per request so metadata and page share one query. This route must
+// not gain a loading.tsx: a Suspense boundary above the page would flush a
+// 200 status line before notFound() can turn the response into a real 404
+// (which is why the catalog skeleton lives scoped inside the (catalog) group).
+const getProjectCached = cache(getProject);
+
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[id]">): Promise<Metadata> {
-  const project = await getProject((await params).id);
-  return { title: project ? `${project.name} — klimafolio` : "klimafolio" };
+  const project = await getProjectCached((await params).id);
+  if (!project) notFound();
+  return { title: `${project.name} — klimafolio` };
 }
 
 export default async function ProjectPage({
   params,
 }: PageProps<"/projects/[id]">) {
   const { id } = await params;
-  const project = await getProject(id);
+  const project = await getProjectCached(id);
   if (!project) notFound();
 
   return (
