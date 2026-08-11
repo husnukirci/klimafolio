@@ -15,3 +15,9 @@ Format: `date — phase — what happened — what fixed it`.
   scaffold's `.next/` (it is a Next-generated global type, not an import) —
   pushed anyway to watch CI catch it on a fresh checkout (it did, run #1);
   fixed by prefixing the typecheck script with `next typegen`.
+- 2026-08-11 — P1 — worktree sandbox refused a heredoc append
+  (`cat >> file << EOF`) as "too complex to verify" — switched to the
+  editor tool for all test additions; no shell redirects into the tree.
+- 2026-08-11 — P1 — first draft of the drivers per-dimension test contained
+  a redundant ternary (`dimension === "deliveryRisk" ? 50 : 50`) — caught
+  on post-commit re-read, cleaned up in a follow-up refactor commit.
