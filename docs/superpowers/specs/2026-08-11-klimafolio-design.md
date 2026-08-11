@@ -74,11 +74,11 @@ boundaries:
      service so behavior cannot diverge (ADR).
 4. **Client islands** — the builder. State split (ADR):
 
-   | State | Owner | Why |
-   |---|---|---|
-   | Server state (projects, saved portfolios) | TanStack Query | caching, mutations, load/error states |
-   | Local allocation draft | Zustand | synchronous; instant domain recompute per keystroke |
-   | Filters/sort/pagination | URL | shareable, bookmarkable |
+   | State                                     | Owner          | Why                                                 |
+   | ----------------------------------------- | -------------- | --------------------------------------------------- |
+   | Server state (projects, saved portfolios) | TanStack Query | caching, mutations, load/error states               |
+   | Local allocation draft                    | Zustand        | synchronous; instant domain recompute per keystroke |
+   | Filters/sort/pagination                   | URL            | shareable, bookmarkable                             |
 
    The draft is not server state until saved; save is one mutation that
    promotes it.
@@ -143,15 +143,15 @@ Replicates the taktboard method:
 - **PHASES.md**: 7 self-contained phase specs with global + per-phase review
   checklists and pre-specified PR titles.
 
-| Phase | Work | PR |
-|---|---|---|
-| P0 | Scaffold: Next + TS strict + Tailwind v4 + Drizzle + vitest + GH Actions CI + Vercel/Neon hello-world live + docker-compose Postgres | chore(scaffold) |
-| P1 | Domain core, strict TDD: types, scoring + drivers, aggregates, target checks | feat(domain) |
-| P2 | DB schema, migrations, seed (~80 synthetic projects), service layer, REST handlers with zod | feat(api) |
-| P3 | Catalog: RSC list, URL-mapped filters, detail page | feat(catalog) |
-| P4 | Builder: client island, Zustand draft, live aggregates, checks UI | feat(builder) |
-| P5 | Persistence + share slugs + duplicate-to-edit; polish + a11y pass | feat(share) |
-| P6 | Docs, ADR audit, ai-workflow finalize, no-company-names grep, v1 tag | docs |
+| Phase | Work                                                                                                                                 | PR              |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------- |
+| P0    | Scaffold: Next + TS strict + Tailwind v4 + Drizzle + vitest + GH Actions CI + Vercel/Neon hello-world live + docker-compose Postgres | chore(scaffold) |
+| P1    | Domain core, strict TDD: types, scoring + drivers, aggregates, target checks                                                         | feat(domain)    |
+| P2    | DB schema, migrations, seed (~80 synthetic projects), service layer, REST handlers with zod                                          | feat(api)       |
+| P3    | Catalog: RSC list, URL-mapped filters, detail page                                                                                   | feat(catalog)   |
+| P4    | Builder: client island, Zustand draft, live aggregates, checks UI                                                                    | feat(builder)   |
+| P5    | Persistence + share slugs + duplicate-to-edit; polish + a11y pass                                                                    | feat(share)     |
+| P6    | Docs, ADR audit, ai-workflow finalize, no-company-names grep, v1 tag                                                                 | docs            |
 
 **TDD tiers:** strict (red-green-refactor) = `src/domain/`; pragmatic (test
 after, happy path + one edge) = service layer, route handlers, seed
@@ -159,6 +159,7 @@ validation; untested-by-design = presentational components (one smoke test
 per page), stated so it is a decision, not a gap.
 
 **ADRs planned (~10, Nygard format):**
+
 1. Next.js App Router monolith over separate API service
 2. Drizzle over Prisma
 3. Domain core as pure, isomorphic TS module
