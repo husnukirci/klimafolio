@@ -126,9 +126,9 @@ describe("drivers", () => {
       "deliveryRisk",
     ];
     for (const dimension of dimensions) {
-      // deliveryRisk is risk-side: raw 20 normalizes to 80, raw 50 to 50
+      // deliveryRisk is risk-side: raw 20 normalizes to 80; 50 is its own complement
       const strongRaw = dimension === "deliveryRisk" ? 20 : 80;
-      const weakRaw = dimension === "deliveryRisk" ? 50 : 50;
+      const weakRaw = 50;
 
       const strong = drivers({ ...neutral, [dimension]: strongRaw });
       expect(strong).toHaveLength(1);
