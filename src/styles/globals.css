@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Quality band colors — placeholders, finalized in Phase 4. */
+  --q-strong: #059669; /* emerald-600 */
+  --q-moderate: #d97706; /* amber-600 */
+  --q-weak: #dc2626; /* red-600 */
+
+  /* Target check statuses — placeholders, finalized in Phase 4. */
+  --ok: #10b981; /* emerald-500 */
+  --warn: #f59e0b; /* amber-500 */
+  --fail: #ef4444; /* red-500 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-q-strong: var(--q-strong);
+  --color-q-moderate: var(--q-moderate);
+  --color-q-weak: var(--q-weak);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-fail: var(--fail);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}

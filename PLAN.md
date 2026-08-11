@@ -96,15 +96,15 @@ PLAN.md, and its phase spec; implements; self-reviews against the phase and
 global checklists; fixes findings; opens the PR and stops. The author merges,
 then starts the next phase in a fresh session.
 
-| Phase | Work | PR |
-| --- | --- | --- |
-| P0 | Scaffold, tooling, CI, docker-compose PG, hello-world on Vercel | chore(scaffold) |
-| P1 | Domain core, strict TDD (types → scoring → aggregates → checks) | feat(domain) |
-| P2 | Drizzle schema + migrations + seed, service layer, REST handlers | feat(api) |
-| P3 | Catalog: RSC list, URL-mapped filters, detail page | feat(catalog) |
-| P4 | Builder: draft store, live aggregates, checks panel | feat(builder) |
-| P5 | Persistence + share slugs + duplicate-to-edit, polish + a11y | feat(share) |
-| P6 | Docs, ADR audit, no-company-names grep, v1 release | docs |
+| Phase | Work                                                             | PR              |
+| ----- | ---------------------------------------------------------------- | --------------- |
+| P0    | Scaffold, tooling, CI, docker-compose PG, hello-world on Vercel  | chore(scaffold) |
+| P1    | Domain core, strict TDD (types → scoring → aggregates → checks)  | feat(domain)    |
+| P2    | Drizzle schema + migrations + seed, service layer, REST handlers | feat(api)       |
+| P3    | Catalog: RSC list, URL-mapped filters, detail page               | feat(catalog)   |
+| P4    | Builder: draft store, live aggregates, checks panel              | feat(builder)   |
+| P5    | Persistence + share slugs + duplicate-to-edit, polish + a11y     | feat(share)     |
+| P6    | Docs, ADR audit, no-company-names grep, v1 release               | docs            |
 
 Each phase lands green (tests, typecheck, lint, build) before the next starts.
 

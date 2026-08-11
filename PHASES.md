@@ -10,7 +10,7 @@ own phase section has everything it needs. No phase depends on chat history.
    `PLAN.md`, and the current phase in `PHASES.md`. Nothing else.
 2. **Implement** the "In scope" list in order. Respect the TDD tier stated per
    item. Small conventional commits on a branch named `phase/<n>-<slug>`.
-3. **Self-review** against the phase's review checklist *and* the global
+3. **Self-review** against the phase's review checklist _and_ the global
    checklist below. Fix findings in follow-up commits (do not amend history).
 4. **Open the PR** with the title given in the phase spec. PR description:
    what shipped, what was deliberately not done, review findings that were
@@ -104,28 +104,49 @@ blended price rounds to the nearest cent. Shares are fractions 0–1.
 
 1. `src/domain/types.ts`
    ```ts
-   export type Pathway = 'removal' | 'avoidance';
+   export type Pathway = "removal" | "avoidance";
    export type Method =
-     | 'biochar' | 'dac' | 'reforestation'
-     | 'cookstoves' | 'soil_carbon' | 'enhanced_weathering';
+     | "biochar"
+     | "dac"
+     | "reforestation"
+     | "cookstoves"
+     | "soil_carbon"
+     | "enhanced_weathering";
    export interface SubScores {
-     additionality: number; durability: number; mrv: number;
-     coBenefits: number; deliveryRisk: number; // all 0-100, risk-side
+     additionality: number;
+     durability: number;
+     mrv: number;
+     coBenefits: number;
+     deliveryRisk: number; // all 0-100, risk-side
    }
    export interface Project {
-     id: string; name: string; pathway: Pathway; method: Method;
-     registry: string; country: string; vintage: number;
-     priceCentsPerTonne: number; availableTonnes: number;
-     sub: SubScores; description: string;
+     id: string;
+     name: string;
+     pathway: Pathway;
+     method: Method;
+     registry: string;
+     country: string;
+     vintage: number;
+     priceCentsPerTonne: number;
+     availableTonnes: number;
+     sub: SubScores;
+     description: string;
    }
-   export interface Allocation { projectId: string; tonnes: number } // >= 1
+   export interface Allocation {
+     projectId: string;
+     tonnes: number;
+   } // >= 1
    export interface TargetProfile {
-     budgetCents: number | null; minRemovalShare: number | null; // 0-1
-     vintageMin: number | null; vintageMax: number | null;
+     budgetCents: number | null;
+     minRemovalShare: number | null; // 0-1
+     vintageMin: number | null;
+     vintageMax: number | null;
      qualityFloor: number | null; // 0-100
    }
    export interface PortfolioData {
-     name: string; target: TargetProfile; allocations: Allocation[];
+     name: string;
+     target: TargetProfile;
+     allocations: Allocation[];
    }
    ```
 2. `src/domain/scoring.ts` — `WEIGHTS` constant (one place);
@@ -133,7 +154,7 @@ blended price rounds to the nearest cent. Shares are fractions 0–1.
    `qualityBand(quality: number): 'strong' | 'moderate' | 'weak'`;
    `drivers(sub: SubScores): Driver[]` where
    `interface Driver { dimension: keyof SubScores; score: number;
-   kind: 'strength' | 'risk'; text: string }` — deterministic texts from a
+kind: 'strength' | 'risk'; text: string }` — deterministic texts from a
    threshold table per dimension (normalized score `>= 80` → strength,
    `<= 50` → risk; deliveryRisk evaluated on its complement); result sorted
    strengths-first by score. Tests include: weights sum to 1; a known
@@ -145,10 +166,11 @@ blended price rounds to the nearest cent. Shares are fractions 0–1.
    `portfolioAggregates(projects: Record<string, Project>, allocations: Allocation[]): Aggregates`
    ```ts
    export interface Aggregates {
-     totalTonnes: number; totalCostCents: number;
+     totalTonnes: number;
+     totalCostCents: number;
      blendedPriceCentsPerTonne: number | null; // null when no tonnes
-     weightedQuality: number | null;           // tonnage-weighted, rounded
-     removalShare: number | null;              // 0-1
+     weightedQuality: number | null; // tonnage-weighted, rounded
+     removalShare: number | null; // 0-1
      pathwayShares: Partial<Record<Pathway, number>>;
      methodShares: Partial<Record<Method, number>>;
      vintageRange: { min: number; max: number } | null;
@@ -163,9 +185,16 @@ blended price rounds to the nearest cent. Shares are fractions 0–1.
    `evaluatePortfolio(projects: Record<string, Project>, allocations: Allocation[], target: TargetProfile): Check[]`
    ```ts
    export interface Check {
-     id: 'budget' | 'removal-share' | 'vintage-window'
-       | 'quality-floor' | 'project-concentration' | 'availability';
-     label: string; status: 'pass' | 'warn' | 'fail'; message: string;
+     id:
+       | "budget"
+       | "removal-share"
+       | "vintage-window"
+       | "quality-floor"
+       | "project-concentration"
+       | "availability";
+     label: string;
+     status: "pass" | "warn" | "fail";
+     message: string;
    }
    ```
    Rules: `budget` — cost over budget fail, over 90% warn; `removal-share` —

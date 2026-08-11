@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: klimafolio-postgres
+    environment:
+      POSTGRES_USER: klimafolio
+      POSTGRES_PASSWORD: klimafolio
+      POSTGRES_DB: klimafolio
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U klimafolio -d klimafolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
