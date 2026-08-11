@@ -114,6 +114,15 @@ export async function listProjects(
   };
 }
 
+/** Distinct registry labels, for the catalog's registry filter options. */
+export async function listRegistries(): Promise<string[]> {
+  const rows = await db
+    .selectDistinct({ registry: projects.registry })
+    .from(projects)
+    .orderBy(projects.registry);
+  return rows.map((r) => r.registry);
+}
+
 export async function getProject(
   id: string,
 ): Promise<(ProjectWithScore & { drivers: Driver[] }) | null> {

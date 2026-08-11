@@ -14,6 +14,7 @@ import {
   getPortfolio,
   getProject,
   listProjects,
+  listRegistries,
   updatePortfolio,
 } from "./queries";
 
@@ -101,6 +102,14 @@ describe("listProjects", () => {
     const beyond = await listProjects({ ...baseFilters, page: 5 });
     expect(beyond.items).toHaveLength(0);
     expect(beyond.total).toBe(80);
+  });
+});
+
+describe("listRegistries", () => {
+  it("returns the distinct registry labels sorted alphabetically", async () => {
+    const registries = await listRegistries();
+    expect(registries.length).toBeGreaterThan(0);
+    expect(registries).toEqual([...new Set(registries)].sort());
   });
 });
 
