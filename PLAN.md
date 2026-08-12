@@ -53,9 +53,8 @@ project or pathway dominates.
 - [x] Scaffold: Next.js (App Router) + TS strict + Tailwind v4 + Drizzle
 - [x] Tooling: ESLint (flat) + Prettier + vitest + happy-dom + lint-staged/husky + commitlint
 - [x] CI: GH Actions — lint, typecheck, test, build on every push/PR
-- [ ] Vercel deploy live from the first phase; Neon Postgres for hosted env;
-      docker-compose Postgres for local dev and CI _(pending: Vercel import
-      needs account access — the one open Tier 1 item; see PR #7)_
+- [x] Vercel deploy live from the first phase; Neon Postgres for hosted env;
+      docker-compose Postgres for local dev and CI
 - [x] Domain core (pure TS, strict TDD, zero framework imports):
   - [x] types: `Project`, `SubScores`, `Allocation`, `TargetProfile`, `Portfolio`
   - [x] scoring: fixed-weight overall quality, quality bands, deterministic drivers
